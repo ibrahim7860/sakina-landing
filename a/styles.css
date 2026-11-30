@@ -1,0 +1,568 @@
+/* a/styles.css — their page (sakina.page/a/), ported verbatim from the
+ * approved prototype (ask-page/styles.css on feat/ask-others-web); only the
+ * block at the end is new.
+ *
+ * ask-page/styles.css — shared across all W1 pages.
+ * Design tokens copied from ~/section2c-build/ref/lab_head.html (the
+ * approved 2c lab), not reinvented. Layout itself is a real responsive
+ * page (not a phone-frame mock): phones get full width, tablet/desktop get
+ * a centred column max 430px wide, with the page's own night/emerald
+ * background filling the sides.
+ */
+@font-face {
+  font-family: Allo;
+  src: url(assets/AlloVariable.woff2) format('woff2');
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --peach: #FFF3D8;
+  --peachDeep: #FBE6BE;
+  --line: #EFDDB9;
+  --lineSoft: #F6E9CC;
+  --orange: #FF8A1F;
+  --orangeDeep: #D9680A;
+  --orangeSoft: #FFE1C2;
+  --orangeInk: #B5520A;
+  --brown: #3B2A1A;
+  --brown2: #8A6A45;
+  --brown3: #B9A07C;
+  --ink: #F6EFE4;
+  --inkSoft: rgba(246, 239, 228, .74);
+  --inkFaint: rgba(246, 239, 228, .42);
+  --emerald: #1B6B4A;
+  --emeraldDeep: #134D36;
+  --emeraldTop: #17553C;
+  --emeraldGlow: #1F7A55;
+  --gold: #E2B46E;
+  --night: #0B1326;
+  --canvas: linear-gradient(178deg, var(--emeraldTop) 0%, var(--emerald) 60%, var(--emeraldGlow) 100%);
+  /* sampled from scene-sanctum.jpg's own wall tone (~85-92% down the image,
+     just before its bottom vignette): the fallback fill below the image's
+     natural extent, for content taller than the plate's own painted walls. */
+  --wallFallback: #134230;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+p, h1, h2, h3 { margin: 0; }
+body {
+  font-family: Allo, Nunito, system-ui, sans-serif;
+  font-variation-settings: "ROND" 100;
+  color: var(--brown);
+  -webkit-font-smoothing: antialiased;
+  background: var(--night);
+  min-height: 100vh;
+}
+
+/* the centred column: full width on phones, max 430px on tablet/desktop */
+.page-shell {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  background: var(--peach);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ar { font-family: 'Aref Ruqaa', serif; line-height: 1.2; }
+.amiri { font-family: Amiri, serif; direction: rtl; }
+/* ﷺ glyph: Amiri, sized up like the board's own .saw (board uses 1.55em;
+   the web brief for this round asks for ~1.35em), baseline nudged to sit
+   with the surrounding Latin/Arabic text instead of floating small. */
+.saw { font-family: Amiri, serif; font-size: 1.35em; vertical-align: -0.12em; line-height: 1; }
+
+/* ---------- lantern string (copied renderer, assets/lab_parts.js) ---------- */
+.lstr { position: relative; left: 0; right: 0; pointer-events: none; z-index: 2; height: 70px; }
+
+/* ---------- the sanctum hero (A3 / og arch) ----------
+ * Full-bleed: the plate + emerald canvas fill the whole column, top to
+ * bottom (flex:1 inside the page-shell's own min-height:100vh flex column),
+ * so there is no cream gap below the du'a and the Ameen button sits on the
+ * plate itself, exactly as on the board (the button is the only cream
+ * shape; there is no separate cream footer panel on this page). */
+/* fix round 2: `cover` sized the image to the CONTAINER's height, so very
+   tall content (own words + the longest catalogue du'a) made `cover` zoom
+   in hard on a narrow vertical slice of the image, and the painted arch's
+   curve ended up crossing the text instead of framing it. `top center /
+   100% auto` instead scales the image ONLY by width — a constant zoom
+   regardless of how tall the content makes this box — anchored at the top
+   (the arch's apex always starts at the hero's own top edge). The image
+   already paints very long straight walls (it's 2104px tall at 972 wide,
+   i.e. about 2.16x taller than it is wide); --wallFallback only has to
+   cover whatever is left past that, and was sampled from the image's own
+   wall tone so the seam is invisible. */
+/* fix round 4: round 2's `top center/100% auto` fixed the runaway zoom,
+   but still only painted the ORIGINAL image's own natural extent — past
+   that (own=1, and worse, worst=1&own=1, both routinely taller than the
+   image), it fell through to a flat `--wallFallback` colour: "a green
+   barrier all the way on the bottom" once you scrolled there. The arch
+   must keep going for as long as the page does.
+   Built from the same artwork, not redrawn: `scene-sanctum-cap.jpg` is
+   the ORIGINAL image's top 896 native px (0 to 896) — the painted arch
+   curve plus the first stretch of straight wall — cropped at an exact
+   multiple of the tile height below so the two layers meet at a real
+   pixel boundary, not an approximation. `scene-sanctum-wall-tile.jpg` is
+   native rows 896-1008 of that SAME image: a 112px-tall strip of the
+   plain straight wall, picked by searching for a (cap-height, tile-
+   height) pair whose brightness matches at the loop point (checked
+   numerically, then confirmed by eye — see the fix-round-4 report
+   section for the join preview). Because both layers share the same
+   `100% auto` width-driven scale, the cap's rendered height is always an
+   exact multiple of the tile's, so the repeat always resumes exactly
+   where the cap stopped and at every tile boundary after that: no seam,
+   at any scroll depth or content length. `--wallFallback` only remains as
+   the very last resort if an image layer somehow fails to paint at all. */
+.hero {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* background-size's height percentage resolves against the CONTAINER's
+     height, not its width (the same quirk fix round 3b hit with %
+     padding on a position:fixed element) — so the tile layer's height
+     can't be "112/972 of my own width" via a plain percentage. Since
+     .hero's actual rendered width is always min(100vw, 430px) (the
+     page-shell's own cap), calc() against that reproduces the same
+     width-driven scale as the cap layer's `100% auto`, keeping both
+     layers locked to an identical per-pixel scale. */
+  background-image:
+    url(assets/scene-sanctum-cap.jpg),
+    url(assets/scene-sanctum-wall-tile.jpg);
+  background-position: top center, top center;
+  background-repeat: no-repeat, repeat-y;
+  background-size:
+    100% auto,
+    100% calc(min(100vw, 430px) * 112 / 972);
+  background-color: var(--wallFallback);
+  color: var(--ink);
+  text-align: center;
+}
+.hero .lstr { flex: none; width: 100%; margin-top: 18px; }
+/* inner column: ~52px side padding at the 390 reference width, expressed
+   as a percentage so it scales with the viewport (phones and the centred
+   430 desktop column alike). padding-top pushes the kicker down past the
+   arch's own painted curve (sampled in check.cjs's ARCH_HALF_WIDTH table):
+   the curve only opens wide enough for this column's text once plate-y
+   exceeds ~250-260, and the lantern string above contributes a fixed
+   (non-scaling) 98px, so this percentage is tuned to clear the curve at
+   every width in the matrix (worst case is the widest column, 430px,
+   where the fixed 98px is proportionally smallest). */
+.hero-inner {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 13.33%;
+  padding-top: 44%;
+}
+.eyebrow {
+  flex: none;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--inkSoft);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(226, 180, 110, .45);
+  display: inline-block;
+}
+.for-line {
+  flex: none;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-top: 14px;
+  line-height: 1.25;
+}
+/* the du'a content is centred in the remaining space down to the foot,
+   instead of bunching under the for-line with empty space below it. */
+.dua-block {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 18px;
+  /* clears the fixed .foot overlay (its own padding + button height, plus
+     a little breathing room) so the last line of the du'a can scroll all
+     the way into view instead of ending up hidden behind the button. */
+  padding-bottom: 160px;
+}
+.dua-ar {
+  font-family: Amiri, serif;
+  font-size: 23px;
+  color: var(--ink);
+  line-height: 1.85;
+  direction: rtl;
+  text-wrap: balance;
+}
+.dua-ar div { margin: 0; }
+.dua-translit {
+  font-size: 13.5px;
+  font-style: italic;
+  color: rgba(246, 239, 228, .62);
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.dua-en {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+  margin-top: 14px;
+  opacity: .92;
+}
+.dua-src {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: rgba(226, 180, 110, .85);
+}
+
+/* A1 CHANGES "own words" box, under the source */
+.own-box {
+  margin: 14px 2px 0;
+  border-radius: 14px;
+  border: 1.5px solid rgba(242, 212, 154, .7);
+  background: rgba(10, 30, 20, .35);
+  padding: 10px 12px;
+  text-align: left;
+  box-shadow: 0 0 0 4px rgba(242, 212, 154, .18);
+}
+.own-box .h {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #F2D49A;
+}
+.own-box .q {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ---------- the foot bar (Ameen) ----------
+ * Sits ON the emerald plate, as on the board: only the button itself is
+ * cream, there is no separate cream panel behind it. */
+/* fix round 3: `position: sticky` only holds an element in place once
+   scrolling would otherwise carry it PAST a threshold — it can never pull
+   an element UP to be visible at load if its normal flow position is
+   already below the fold (which it was here, on any content taller than
+   the viewport: a 320x568 phone or a short 1280x800 desktop window). The
+   brief calls this the page's one action, "pinned at the foot" — meaning
+   visible with zero scrolling, always. `position: fixed` to the viewport
+   (constrained to the centred 430px column) is what that actually
+   requires; `.dua-block`'s own padding-bottom (approximating the foot's
+   rendered height) is what lets the last line of the du'a scroll clear
+   above it instead of disappearing behind it. */
+/* fix round 3b: a `%` padding always resolves against the WIDTH OF THE
+   CONTAINING BLOCK, not the element's own final width — and a
+   `position: fixed` element's containing block is the viewport (here,
+   1280px), not the 430px this box is itself capped to. So `13.33%`
+   silently became "13.33% of 1280px" (170.6px) per side, nearly
+   swallowing the whole 430px box and collapsing the button to its
+   shrink-to-fit content width (~89px). `calc(min(100vw, 430px) * ...)`
+   computes the same percentage against the column's own effective width
+   (capped at 430px) instead, so it's immune to this regardless of how
+   `.foot` is positioned. */
+.foot {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100vw, 430px);
+  padding: 28px calc(min(100vw, 430px) * 0.1333) calc(16px + env(safe-area-inset-bottom, 0px));
+  /* a short fade (not a hard cream panel — the button is still the only
+     solid cream shape) so scrolling text passes under it cleanly instead
+     of being guillotined by a sharp edge. Semi-transparent, not opaque,
+     per fix round 4: the walls (which now extend the full document
+     height) must still read faintly through the fade, not disappear
+     behind a solid block. */
+  background: linear-gradient(to bottom, rgba(19, 66, 48, 0) 0%, rgba(19, 66, 48, 0.85) 55%, rgba(19, 66, 48, 0.94) 100%);
+  z-index: 20;
+  pointer-events: none; /* the fade itself shouldn't block clicks on content scrolled underneath it */
+}
+.foot .btn { pointer-events: auto; }
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  border-radius: 20px;
+  background: #F3EBDD;
+  border: 0;
+  border-bottom: 5px solid #CDBFA6;
+  font: 800 17px Allo, Nunito, system-ui, sans-serif;
+  color: #2A1D10;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn.orange {
+  background: var(--orange);
+  border-bottom-color: var(--orangeDeep);
+  color: #fff;
+}
+
+/* ---------- the pool (A4 / A9), copied renderer in assets/lab_parts.js ----------
+ * The plate is painted at a fixed 390x844 aspect ratio (the default viewBox
+ * the renderer assumes); the cream sheet overlaps its bottom, exactly as in
+ * the board's own `style="inset:0"` pool usage. */
+/* fix round 2: `.pool-wrap` used to BE the 390x844 plate box directly
+   (aspect-ratio-locked), so on a tall/narrow viewport it simply ran out of
+   height, leaving bare page-shell peach below the sheet. Now `.pool-wrap`
+   is the OUTER, viewport-filling container (flex:1, like .hero), and
+   `.pool-plate` is a child sized to COVER BY HEIGHT ALWAYS — height:100%
+   of .pool-wrap, with its width derived purely from the locked
+   aspect-ratio (never the other way around) and horizontally centred.
+   This guarantees the plate's height exactly equals the viewport's height
+   with no gap below it, on every aspect ratio: on a tall/narrow phone the
+   derived width ends up wider than the viewport (cropped left/right,
+   centred, so the pool/arcade at the centre of the scene stays in view —
+   only the cypress trees at the edges are lost); on a short/wide one
+   (e.g. 430x568) the derived width ends up NARROWER than the viewport,
+   showing .pool-wrap's own navy on the sides, which is the pool pages'
+   correct colour anyway (see the side-panel fix below). Anchoring the TOP
+   of the plate at the top of .pool-wrap (never centring vertically) is
+   the part that matters most: an earlier version centred vertically too,
+   which on short viewports cropped an equal sliver off the TOP as well as
+   the bottom — pushing the kicker/headline above the fold at load. Height-
+   driven-always + top-anchored never crops the top at all.
+   `.sheet` stays a child of the OUTER box (not the plate), so it is
+   always pinned to the true viewport bottom even when the plate itself
+   has grown wider than the viewport and is being clipped at the sides. */
+.pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); }
+.pool-plate {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  aspect-ratio: 390 / 844;
+}
+.pool { position: absolute; inset: 0; overflow: hidden; }
+.pool-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  /* ~106px of a 390x844 plate: clears the moon painted into scene-pool.jpg
+     (plate-local box approx x300-340, y80-125) for A9's kicker/title/for-line
+     stack; joined.html overrides this for A4's single headline. See
+     check.cjs's "header text must not intersect the moon" assertion.
+     NOTE: CSS resolves padding-top percentages against the containing
+     block's WIDTH, not its height, even though pool-wrap's height is what
+     we actually want to target — so this is (106/844) re-expressed as a
+     fraction of width via the locked 390:844 aspect-ratio, not 106/844
+     taken literally. */
+  padding-top: 34%; /* ~133px: clears the moon even in the A9c-30d state,
+                        which has no kicker ahead of the title to push it
+                        down further */
+  text-align: center;
+  color: var(--ink);
+  text-shadow: 0 2px 14px rgba(5, 8, 22, .85);
+  pointer-events: none;
+}
+.pool-sky .e {
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #F2D49A;
+  margin-bottom: 6px;
+}
+.pool-sky .t { font-size: 24px; font-weight: 800; line-height: 1.2; text-wrap: balance; }
+.pool-sky .s { font-size: 14.5px; font-weight: 600; color: rgba(246, 239, 228, .86); margin-top: 4px; }
+.pool-sky .ar { font-size: 54px; line-height: 1.12; color: #F2D49A; }
+
+/* ---------- the cream sheet (angel / closed) ----------
+ * Overlaps the bottom of the pool plate, exactly as in the app (the sheet
+ * is a bottom sheet drawn over the pool, not stacked below it in flow). */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--peach);
+  border-radius: 28px 28px 0 0;
+  z-index: 5;
+  padding: 16px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  box-shadow: 0 -12px 30px -10px rgba(0, 0, 0, .4);
+}
+.pw-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 14px; }
+.sheet-eyebrow {
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--orangeInk);
+}
+.sheet-quote {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--brown);
+  margin-top: 10px;
+  text-wrap: balance;
+}
+.sheet-src { font-size: 12.5px; font-weight: 700; color: var(--brown2); margin-top: 10px; }
+.sheet .btn { margin-top: 16px; }
+.name-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* A4b: inline name field */
+.name-field-row {
+  display: none;
+  gap: 10px;
+  margin-top: 14px;
+  text-align: left;
+}
+.name-field-row.open { display: flex; }
+.name-field-row input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--gold); /* #E2B46E */
+  background: #fff;
+  padding: 0 14px;
+  font: 700 15px Allo, Nunito, system-ui, sans-serif;
+  color: var(--brown);
+  caret-color: var(--orange);
+  outline: none;
+}
+.name-field-row input:focus {
+  border-color: var(--gold);
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.name-field-row .leave-btn {
+  flex: none;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--brown);
+  color: #FFF8EA;
+  font: 800 15px Allo, Nunito, system-ui, sans-serif;
+  border: 0;
+  cursor: pointer;
+}
+.name-hint { display: none; font-size: 12.5px; font-weight: 400; color: var(--brown2); margin-top: 8px; }
+.name-hint.open { display: block; }
+.name-done { display: none; font-size: 14.5px; font-weight: 700; color: var(--brown); margin-top: 14px; }
+.name-done.open { display: block; }
+
+/* ---------- closed (A9 / A9b / A9c) text block over the pool ---------- */
+.closed-kicker {
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #F2D49A;
+  margin-bottom: 6px;
+}
+.closed-title { font-size: 24px; font-weight: 800; line-height: 1.2; text-wrap: balance; color: var(--ink); margin-top: 6px; }
+.closed-for { font-size: 14.5px; font-weight: 600; color: rgba(246, 239, 228, .86); margin-top: 4px; }
+.closed-line { font-size: 12.5px; font-weight: 700; color: var(--brown2); margin-top: 10px; }
+
+/* ---------- og.html: fixed 1200x630 link-picture template ---------- */
+.og-frame {
+  width: 1200px;
+  height: 630px;
+  position: relative;
+  overflow: hidden;
+  background: url(assets/scene-sanctum.jpg) center 42%/cover, var(--canvas);
+  color: var(--ink);
+  text-align: center;
+}
+.og-frame .lstr { position: absolute; top: 0; left: 0; right: 0; height: 140px; }
+.og-frame .og-c {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 60px;
+}
+.og-frame .ar { font-size: 150px; line-height: 1.3; color: #F2D49A; text-shadow: 0 0 44px rgba(255, 210, 122, .35); max-width: 1000px; text-wrap: balance; }
+.og-frame .for-line { font-size: 40px; margin-top: 18px; }
+.og-frame .og-eyebrow {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #F2D49A;
+  margin-top: 20px;
+}
+
+/* ---------- responsive: tablet/desktop centre the column ---------- */
+@media (min-width: 431px) {
+  body { background: linear-gradient(178deg, var(--emeraldTop) 0%, var(--emerald) 60%, var(--emeraldGlow) 100%); }
+  /* fix round 2: the pool pages (joined.html/closed.html) sit in a night
+     courtyard, not the sanctum's emerald canvas — the desktop side panels
+     must match, not default to the emerald gradient every page was using. */
+  body.pg-pool { background: var(--night); }
+  .page-shell { box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-l, .ls-g, .ls-new .ls-halo,
+  .pl-drift, .pl-bob, .pl-ref, .pl-sh, .pl-rip, .pl-far, .pl-tw, .pl-lamp, .pl-glint, .pl-shoot,
+  .pool.land .pl-new {
+    animation: none !important;
+  }
+  .pl-rip, .pl-shoot, .pl-glint { opacity: 0 !important; }
+}
+
+/* ---------- P3 (sakina.page/a/): the one page's additions ----------
+ * Nothing below changes an approved state: each rule targets an element or
+ * class only the live page adds. */
+
+/* While the server answers, the column stays hidden over the night body
+   (no flash of the peach column before A3/A4/A9 is drawn). */
+.page-shell.ask-loading { visibility: hidden; }
+
+/* A4's one arc, moved verbatim from the prototype's joined.html <style>:
+   the sheet rises once, 0.4s, then rests; none under reduced motion. */
+@keyframes a4up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet.will-rise { animation: a4up .4s cubic-bezier(.2,.8,.2,1) 3.4s both; }
+@media (prefers-reduced-motion: reduce) {
+  .sheet.will-rise { animation: none; }
+}
+
+/* A3's error line (can't reach / too many), above the Ameen button.
+   Hidden (the hidden attribute) unless an Ameen failed. */
+.ask-err {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  text-shadow: 0 1px 8px rgba(5, 8, 22, .6);
+  margin: 0 0 10px;
+}

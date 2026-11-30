@@ -1,0 +1,32 @@
+@keyframes pl-drift{0%,100%{transform:translateX(-2.2px)}50%{transform:translateX(2.2px)}}
+@keyframes pl-bob{0%,100%{transform:translateY(0) rotate(-1.8deg)}50%{transform:translateY(-1.4px) rotate(1.8deg)}}
+@keyframes pl-ref{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(1px) scaleY(1.06)}}
+@keyframes pl-sh{0%,100%{opacity:.75}45%{opacity:1}70%{opacity:.6}}
+@keyframes pl-rip{0%{transform:scale(.25);opacity:.75}100%{transform:scale(1.7);opacity:0}}
+@keyframes pl-land{0%{transform:translateY(-120px);opacity:0}25%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes pl-tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes pl-lamp{0%,100%{opacity:.55;transform:scale(.92)}40%{opacity:1;transform:scale(1.06)}70%{opacity:.7;transform:scale(.98)}}
+@keyframes pl-glint{0%{transform:translateX(-60px);opacity:0}30%,60%{opacity:.35}100%{transform:translateX(60px);opacity:0}}
+@keyframes pl-shoot{0%,86%{transform:translate(70px,30px) rotate(24deg);opacity:0}88%{opacity:1}95%{transform:translate(210px,92px) rotate(24deg);opacity:0}100%{opacity:0}}
+@keyframes ls-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ls-flick{0%,100%{opacity:.82}40%{opacity:1}68%{opacity:.7}}
+@keyframes ls-halo{0%{opacity:.55;r:9}100%{opacity:0;r:20}}
+@keyframes pl-lamp7{0%,100%{opacity:.75}50%{opacity:1}}
+.pool svg{display:block;width:100%;height:100%}
+.pl-bob{animation:pl-bob var(--db,4.2s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.pl-ref{animation:pl-ref var(--db,4.2s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.pl-sh{animation:pl-sh 3.4s ease-in-out infinite}
+.pl-rip{transform-box:fill-box;transform-origin:50% 50%;animation:pl-rip 3.6s ease-out infinite;opacity:0}
+.pool.land .pl-new{animation:pl-land 1.9s cubic-bezier(.22,.9,.3,1) both}
+.pl-far{animation:pl-sh 4.6s ease-in-out infinite}
+.pl-lamp{animation:pl-lamp 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.pl-glint{animation:pl-glint 8s ease-in-out infinite;opacity:0}
+.pl-shoot{animation:pl-shoot 11s linear infinite;opacity:0}
+.pl-rip,.pl-shoot,.pl-glint{opacity:0}
+.lstr svg{display:block;overflow:visible}
+.ls-g{animation:ls-flick 3.1s ease-in-out infinite}
+.ls-new .ls-halo{animation:ls-halo 2.6s ease-out infinite}.lstr{position:absolute;left:0;right:0;pointer-events:none;z-index:2}
+.ls-l{animation:ls-sway 4.8s ease-in-out infinite}
+.pool{position:absolute;overflow:hidden}
+.pl-drift{animation:pl-drift var(--dd,13s) ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.pl-tw{animation:pl-tw 3s ease-in-out infinite}
