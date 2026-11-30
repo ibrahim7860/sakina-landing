@@ -412,9 +412,9 @@
     },
     "anxiety-5": {
       "ar_lines": [
-        "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا"
+        "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ سَهْلًا إِذَا شِئْتَ"
       ],
-      "tr": "Allahumma la sahla illa ma ja'altahu sahlan wa anta taj'alul-hazna idha shi'ta sahla",
+      "tr": "Allahumma la sahla illa ma ja'altahu sahlan wa anta taj'alul-hazna sahlan idha shi'ta",
       "en": "O Allah, there is no ease except in what You make easy, and You make the difficult easy when You will.",
       "source": "The Prophet’s du‘ā ﷺ · Ibn Ḥibbān 974"
     },
@@ -447,9 +447,9 @@
         "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ،",
         "اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا"
       ],
-      "tr": "Inna lillahi wa inna ilayhi raji'un. Allahumma ajirni fi musibati wa akhlif li khayran minha",
-      "en": "Indeed we belong to Allah, and to Him we shall return. O Allah, reward me in this affliction and replace it with something better.",
-      "source": "The Prophet’s du‘ā ﷺ · Muslim 918"
+      "tr": "Inna lillahi wa inna ilayhi raji'un. Allahumma'jurni fi musibati wa akhlif li khayran minha",
+      "en": "Indeed we belong to Allah, and to Him we shall return. O Allah, reward me in my affliction and replace it with something better.",
+      "source": "Taught by the Prophet ﷺ · Muslim 918"
     },
     "grief-3": {
       "ar_lines": [
