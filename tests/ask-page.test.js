@@ -162,7 +162,7 @@ test('1: #key asks the server ONCE (POST, anon key, the key only in the body) an
   assert.equal(byClass(e.shell, 'hero').length, 1, 'A3 hero');
   assert.ok(byBtn(e.shell, 'ameen'));
   assert.equal(e.shell.className, 'page-shell', 'the loading mask is lifted');
-  assert.equal(e.body.className, '', 'A3 is not a pool page');
+  assert.equal(e.body.className, 'pg-open', 'A3 is not a pool page');
   assert.equal(e.lit.length, 1, 'the lantern string is drawn once the view is in the page');
 });
 
@@ -176,7 +176,7 @@ for (const [state, view, title, pool] of [
     assert.equal(e.fetch.calls.length, 1);
     assert.equal(text(e.shell, 'title'), title);
     assert.equal(byClass(e.shell, 'hero').length, 0);
-    assert.equal(e.body.className, pool ? 'pg-pool' : '');
+    assert.equal(e.body.className, pool ? 'pg-pool' : 'pg-open');
     assert.ok(byBtn(e.shell, 'own-dua'));
   });
 }

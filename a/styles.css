@@ -6,7 +6,7 @@
  * Design tokens copied from ~/section2c-build/ref/lab_head.html (the
  * approved 2c lab), not reinvented. Layout itself is a real responsive
  * page (not a phone-frame mock): phones get full width, tablet/desktop get
- * a centred column max 430px wide, with the page's own night/emerald
+ * a centred column max 440px wide, with the page's own night/emerald
  * background filling the sides.
  */
 @font-face {
@@ -54,13 +54,19 @@ body {
   -webkit-font-smoothing: antialiased;
   background: var(--night);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* the centred column: full width on phones, max 430px on tablet/desktop */
+/* the centred column: full width on phones (up to the 440px Pro Max; at 430
+   it left 5px bars there, 2026-12-01), max 440px on tablet/desktop */
 .page-shell {
-  max-width: 430px;
+  max-width: 440px;
   margin: 0 auto;
+  /* 100dvh, not 100vh: in iOS Safari 100vh is the screen WITH the toolbar
+     hidden, so a 100vh page sat partly under the toolbar and scrolled
+     (founder device test 2026-12-01: "Leave your name" hidden under it). */
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   background: var(--peach);
   overflow-x: hidden;
@@ -118,7 +124,13 @@ body {
    the very last resort if an image layer somehow fails to paint at all. */
 .hero {
   position: relative;
-  flex: 1;
+  /* mobile fit 2026-12-01 (founder: "match the story beats screens"): the
+     page is exactly one screen and never scrolls; only the du'a well
+     inside the arch does, and the Ameen button stays put. */
+  flex: none;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -126,7 +138,7 @@ body {
      height, not its width (the same quirk fix round 3b hit with %
      padding on a position:fixed element) — so the tile layer's height
      can't be "112/972 of my own width" via a plain percentage. Since
-     .hero's actual rendered width is always min(100vw, 430px) (the
+     .hero's actual rendered width is always min(100vw, 440px) (the
      page-shell's own cap), calc() against that reproduces the same
      width-driven scale as the cap layer's `100% auto`, keeping both
      layers locked to an identical per-pixel scale. */
@@ -137,7 +149,7 @@ body {
   background-repeat: no-repeat, repeat-y;
   background-size:
     100% auto,
-    100% calc(min(100vw, 430px) * 112 / 972);
+    100% calc(min(100vw, 440px) * 112 / 972);
   background-color: var(--wallFallback);
   color: var(--ink);
   text-align: center;
@@ -158,8 +170,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-height: 0;
   padding: 0 13.33%;
-  padding-top: 44%;
+  /* on a short screen (an SE in Safari) the heading moves up a little so
+     the well keeps room for the du'a; the arch check still holds there. */
+  padding-top: min(44%, 24dvh);
 }
 .eyebrow {
   flex: none;
@@ -180,20 +195,31 @@ body {
   margin-top: 14px;
   line-height: 1.25;
 }
-/* the du'a content is centred in the remaining space down to the foot,
-   instead of bunching under the for-line with empty space below it. */
+/* The du'a well (the app's ArchDuaView well): fills the space between
+   the heading and the Ameen button, centred when it fits, scrolled inside
+   the arch when it doesn't. Its edges fade only when there is more to see
+   that way (--ft / --fb, set from the scroll offset in src/ask-page.js),
+   the same 46px fades the app uses; nothing fades at rest. */
 .dua-block {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  margin-top: 18px;
-  /* clears the fixed .foot overlay (its own padding + button height, plus
-     a little breathing room) so the last line of the du'a can scroll all
-     the way into view instead of ending up hidden behind the button. */
-  padding-bottom: 160px;
+  margin-top: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  --ft: 0px;
+  --fb: 0px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
 }
+.dua-block::-webkit-scrollbar { display: none; }
+/* auto margins centre it when it fits and fall to 0 when it overflows, so
+   a long du'a starts at its first line instead of being cut at the top */
+.dua-body { margin: auto 0; padding: 4px 0 10px; }
 .dua-ar {
   font-family: Amiri, serif;
   font-size: 23px;
@@ -252,44 +278,13 @@ body {
 
 /* ---------- the foot bar (Ameen) ----------
  * Sits ON the emerald plate, as on the board: only the button itself is
- * cream, there is no separate cream panel behind it. */
-/* fix round 3: `position: sticky` only holds an element in place once
-   scrolling would otherwise carry it PAST a threshold — it can never pull
-   an element UP to be visible at load if its normal flow position is
-   already below the fold (which it was here, on any content taller than
-   the viewport: a 320x568 phone or a short 1280x800 desktop window). The
-   brief calls this the page's one action, "pinned at the foot" — meaning
-   visible with zero scrolling, always. `position: fixed` to the viewport
-   (constrained to the centred 430px column) is what that actually
-   requires; `.dua-block`'s own padding-bottom (approximating the foot's
-   rendered height) is what lets the last line of the du'a scroll clear
-   above it instead of disappearing behind it. */
-/* fix round 3b: a `%` padding always resolves against the WIDTH OF THE
-   CONTAINING BLOCK, not the element's own final width — and a
-   `position: fixed` element's containing block is the viewport (here,
-   1280px), not the 430px this box is itself capped to. So `13.33%`
-   silently became "13.33% of 1280px" (170.6px) per side, nearly
-   swallowing the whole 430px box and collapsing the button to its
-   shrink-to-fit content width (~89px). `calc(min(100vw, 430px) * ...)`
-   computes the same percentage against the column's own effective width
-   (capped at 430px) instead, so it's immune to this regardless of how
-   `.foot` is positioned. */
+ * cream. Mobile fit 2026-12-01: in flow at the bottom of the one-screen
+ * hero (no position:fixed, no fade band behind it), so it is always in
+ * the same place, visible at load, and never moves when the du'a scrolls. */
 .foot {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(100vw, 430px);
-  padding: 28px calc(min(100vw, 430px) * 0.1333) calc(16px + env(safe-area-inset-bottom, 0px));
-  /* a short fade (not a hard cream panel — the button is still the only
-     solid cream shape) so scrolling text passes under it cleanly instead
-     of being guillotined by a sharp edge. Semi-transparent, not opaque,
-     per fix round 4: the walls (which now extend the full document
-     height) must still read faintly through the fade, not disappear
-     behind a solid block. */
-  background: linear-gradient(to bottom, rgba(19, 66, 48, 0) 0%, rgba(19, 66, 48, 0.85) 55%, rgba(19, 66, 48, 0.94) 100%);
-  z-index: 20;
-  pointer-events: none; /* the fade itself shouldn't block clicks on content scrolled underneath it */
+  flex: none;
+  width: 100%;
+  padding: 14px 13.33% calc(18px + env(safe-area-inset-bottom, 0px));
 }
 .foot .btn { pointer-events: auto; }
 .btn {
@@ -318,39 +313,46 @@ body {
  * The plate is painted at a fixed 390x844 aspect ratio (the default viewBox
  * the renderer assumes); the cream sheet overlaps its bottom, exactly as in
  * the board's own `style="inset:0"` pool usage. */
-/* fix round 2: `.pool-wrap` used to BE the 390x844 plate box directly
-   (aspect-ratio-locked), so on a tall/narrow viewport it simply ran out of
-   height, leaving bare page-shell peach below the sheet. Now `.pool-wrap`
-   is the OUTER, viewport-filling container (flex:1, like .hero), and
-   `.pool-plate` is a child sized to COVER BY HEIGHT ALWAYS — height:100%
-   of .pool-wrap, with its width derived purely from the locked
-   aspect-ratio (never the other way around) and horizontally centred.
-   This guarantees the plate's height exactly equals the viewport's height
-   with no gap below it, on every aspect ratio: on a tall/narrow phone the
-   derived width ends up wider than the viewport (cropped left/right,
-   centred, so the pool/arcade at the centre of the scene stays in view —
-   only the cypress trees at the edges are lost); on a short/wide one
-   (e.g. 430x568) the derived width ends up NARROWER than the viewport,
-   showing .pool-wrap's own navy on the sides, which is the pool pages'
-   correct colour anyway (see the side-panel fix below). Anchoring the TOP
-   of the plate at the top of .pool-wrap (never centring vertically) is
-   the part that matters most: an earlier version centred vertically too,
-   which on short viewports cropped an equal sliver off the TOP as well as
-   the bottom — pushing the kicker/headline above the fold at load. Height-
-   driven-always + top-anchored never crops the top at all.
-   `.sheet` stays a child of the OUTER box (not the plate), so it is
-   always pinned to the true viewport bottom even when the plate itself
-   has grown wider than the viewport and is being clipped at the sides. */
-.pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); }
+/* Mobile fit 2026-12-01 (founder: "the edges are cut off"): the plate
+   used to be sized by HEIGHT, so on any phone wider than 390:844 (every
+   phone in Safari, once its bars take their share) it left navy bars down
+   both sides. Now .pool-wrap is a column: the scene (.pool-plate, a size
+   container) takes the space above the sheet, and the sheet sits in flow
+   at the bottom (28px over the scene for its rounded top). The painted
+   390x844 plate (.pool, the lantern renderer's own box) covers the scene's
+   WIDTH always, and is anchored by its lanterns: plate-y --f (just below
+   the nearest row) sits on the scene's bottom edge, so the lanterns stay
+   in view above the sheet and only sky is cropped off the top. The header
+   text keeps its plate position (--sky, plate px) but never rises above
+   18px from the top. */
+.pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); display: flex; flex-direction: column; }
 .pool-plate {
-  position: absolute;
-  top: 0;
+  position: relative;
+  flex: 1 1 0;
+  min-height: 160px;
+  margin-bottom: -28px;
+  overflow: hidden;
+  container-type: size;
+  --f: 550;
+  --sky: 133;
+}
+.pool-plate > .pool, .pool-plate > .pool-sky {
+  --wp: max(100cqw, calc(100cqh * 390 / var(--f)));
+}
+.pool-plate > .pool {
+  inset: auto;
   left: 50%;
-  transform: translateX(-50%);
-  height: 100%;
+  top: calc(100cqh - var(--f) * var(--wp) / 390);
+  width: var(--wp);
   aspect-ratio: 390 / 844;
+  transform: translateX(-50%);
 }
 .pool { position: absolute; inset: 0; overflow: hidden; }
+.pool-plate > .pool-sky {
+  inset: auto 0;
+  top: max(18px, calc(100cqh - (var(--f) - var(--sky)) * var(--wp) / 390));
+  padding-top: 0;
+}
 .pool-sky {
   position: absolute;
   inset: 0;
@@ -359,18 +361,10 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  /* ~106px of a 390x844 plate: clears the moon painted into scene-pool.jpg
-     (plate-local box approx x300-340, y80-125) for A9's kicker/title/for-line
-     stack; joined.html overrides this for A4's single headline. See
-     check.cjs's "header text must not intersect the moon" assertion.
-     NOTE: CSS resolves padding-top percentages against the containing
-     block's WIDTH, not its height, even though pool-wrap's height is what
-     we actually want to target — so this is (106/844) re-expressed as a
-     fraction of width via the locked 390:844 aspect-ratio, not 106/844
-     taken literally. */
-  padding-top: 34%; /* ~133px: clears the moon even in the A9c-30d state,
-                        which has no kicker ahead of the title to push it
-                        down further */
+  /* its top is set from the plate (--sky) in the .pool-plate > .pool-sky
+     rule below; 133 plate px clears the moon painted into scene-pool.jpg
+     (plate box approx x300-340, y80-125), checked by check.cjs's "header
+     text must not intersect the moon". */
   text-align: center;
   color: var(--ink);
   text-shadow: 0 2px 14px rgba(5, 8, 22, .85);
@@ -389,13 +383,11 @@ body {
 .pool-sky .ar { font-size: 54px; line-height: 1.12; color: #F2D49A; }
 
 /* ---------- the cream sheet (angel / closed) ----------
- * Overlaps the bottom of the pool plate, exactly as in the app (the sheet
- * is a bottom sheet drawn over the pool, not stacked below it in flow). */
+ * Overlaps the bottom of the pool scene by 28px, as in the app; in flow
+ * (mobile fit 2026-12-01) so the scene above always ends where it starts. */
 .sheet {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
+  flex: none;
   background: var(--peach);
   border-radius: 28px 28px 0 0;
   z-index: 5;
@@ -522,7 +514,11 @@ body {
 }
 
 /* ---------- responsive: tablet/desktop centre the column ---------- */
-@media (min-width: 431px) {
+@media (max-width: 440px) {
+  body.pg-open { background: #32422C; }
+  body.pg-pool { background: #111733; }
+}
+@media (min-width: 441px) {
   body { background: linear-gradient(178deg, var(--emeraldTop) 0%, var(--emerald) 60%, var(--emeraldGlow) 100%); }
   /* fix round 2: the pool pages (joined.html/closed.html) sit in a night
      courtyard, not the sanctum's emerald canvas — the desktop side panels
