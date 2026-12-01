@@ -308,7 +308,9 @@
     add(inner, el(doc, 'p', { class: 'eyebrow', id: 'eyebrow' }, m.eyebrow));
     var forP = add(inner, el(doc, 'p', { class: 'for-line', id: 'forLine' }, m.forLine));
     if (!m.forLine) forP.hidden = true;
-    var block = add(inner, el(doc, 'div', { class: 'dua-block' }));
+    // the well scrolls inside the arch; .dua-body centres when it fits
+    var well = add(inner, el(doc, 'div', { class: 'dua-block' }));
+    var block = add(well, el(doc, 'div', { class: 'dua-body' }));
     var ar = add(block, el(doc, 'div', { class: 'dua-ar', id: 'duaAr' }));
     m.dua.arLines.forEach(function (line) {
       add(ar, el(doc, 'div', null, line));
@@ -326,18 +328,48 @@
     err.hidden = true;
     var btn = add(foot, el(doc, 'a', { class: 'btn', id: 'ameenBtn', 'data-btn': 'ameen', href: '#', role: 'button' }, COPY.ameen));
     add(shell, hero);
+    wellFades(doc, well, block);
     return { root: hero, button: btn, err: err };
+  }
+
+  /**
+   * The well's edge fades, as in the app's ArchDuaView: the top one ramps
+   * in with the scroll offset (none at rest), the bottom one shows only
+   * while there is more below; both at most 46px. A browser without the
+   * measurements (or a test DOM) just never fades.
+   */
+  function wellFades(doc, well, body) {
+    var BAND = 46;
+    function paint() {
+      if (typeof well.scrollHeight !== 'number' || !well.style || !well.style.setProperty) return;
+      var top = Math.max(0, well.scrollTop || 0);
+      var below = Math.max(0, well.scrollHeight - well.clientHeight - top);
+      well.style.setProperty('--ft', Math.min(top, BAND) + 'px');
+      well.style.setProperty('--fb', Math.min(below, BAND) + 'px');
+    }
+    well.addEventListener('scroll', paint, { passive: true });
+    var win = doc.defaultView;
+    // the font swap and a resize both change what fits
+    if (win && typeof win.ResizeObserver === 'function') {
+      var ro = new win.ResizeObserver(paint);
+      ro.observe(well);
+      ro.observe(body);
+    }
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(paint);
+    paint();
   }
 
   /** A4 / A4b: joined.html's pool + sheet. */
   function drawJoined(doc, shell, m, animate) {
     var wrap = el(doc, 'div', { class: 'pool-wrap' });
-    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate' }));
+    // --f: the plate row kept on the scene's bottom edge (under the 9
+    // lanterns); --sky: where the header sits on the plate (a9 uses 133)
+    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate', style: '--f:550;--sky:120' }));
     add(plate, el(doc, 'div', {
       class: 'pool a4calm' + (animate ? ' land' : ''),
       id: 'pool', 'data-n': '9', 'data-hi': '0', 'data-tag': 'You', 'data-off': '1', 'data-band': '398,510', 'aria-hidden': 'true'
     }));
-    var sky = add(plate, el(doc, 'div', { class: 'pool-sky', style: 'padding-top:30.77%' }));
+    var sky = add(plate, el(doc, 'div', { class: 'pool-sky' }));
     add(sky, el(doc, 'p', { class: 'ar', id: 'headline', style: 'font-size:44px;color:#F2D49A;' }, COPY.headline));
     add(sky, el(doc, 'p', { class: 's', id: 'sub', style: 'font-size:14.5px;font-weight:600;color:rgba(246,239,228,.86);margin-top:4px;' },
       m.asker ? COPY.joinedNamed(m.asker) : COPY.joinedNameOff));
@@ -366,7 +398,7 @@
   /** A9 / A9b / A9c (closed.html), and the can't-reach page in its shape. */
   function drawClosed(doc, shell, m, button) {
     var wrap = el(doc, 'div', { class: 'pool-wrap' });
-    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate' }));
+    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate', style: '--f:600;--sky:133' }));
     add(plate, el(doc, 'div', { class: 'pool a9still', id: 'pool', 'data-n': '40', 'data-band': '398,560', 'data-off': '3', 'aria-hidden': 'true' }));
     var sky = add(plate, el(doc, 'div', { class: 'pool-sky' }));
     function slot(parent, tag, cls, id, value, style) {
@@ -491,7 +523,7 @@
     }
 
     function showOpen(m) {
-      var parts = show('', m.docTitle, function () {
+      var parts = show('pg-open', m.docTitle, function () {
         return drawOpen(doc, env.shell, m);
       });
       var busy = false;
