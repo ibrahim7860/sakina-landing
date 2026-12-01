@@ -364,7 +364,7 @@
     var wrap = el(doc, 'div', { class: 'pool-wrap' });
     // --f: the plate row kept on the scene's bottom edge (under the 9
     // lanterns); --sky: where the header sits on the plate (a9 uses 133)
-    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate', style: '--f:550;--sky:120' }));
+    var plate = add(wrap, el(doc, 'div', { class: 'pool-plate', style: '--f:540;--sky:120' }));
     add(plate, el(doc, 'div', {
       class: 'pool a4calm' + (animate ? ' land' : ''),
       id: 'pool', 'data-n': '9', 'data-hi': '0', 'data-tag': 'You', 'data-off': '1', 'data-band': '398,510', 'aria-hidden': 'true'

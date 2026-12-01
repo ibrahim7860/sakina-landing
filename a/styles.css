@@ -46,6 +46,9 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* iOS Safari: no font inflation on rotate, no grey flash on every tap */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { -webkit-tap-highlight-color: transparent; }
 p, h1, h2, h3 { margin: 0; }
 body {
   font-family: Allo, Nunito, system-ui, sans-serif;
@@ -175,6 +178,16 @@ body {
   /* on a short screen (an SE in Safari) the heading moves up a little so
      the well keeps room for the du'a; the arch check still holds there. */
   padding-top: min(44%, 24dvh);
+}
+/* a short screen (an SE in Safari: ~553 tall) spent ~150px on the empty
+   arch crown and left the du'a ~160px: the heading rises into the crown
+   as far as the arch's opening allows (check.cjs's ARCH_HALF_WIDTH), and
+   the lantern string tucks up. The arch scales with the WIDTH, so the
+   floor is width-based: the kicker stays below plate-y ~200 (78px is the
+   tucked-up string), or a wide short screen puts it through the curve. */
+@media (max-height: 640px) {
+  .hero .lstr { margin-top: 8px; }
+  .hero-inner { padding-top: max(min(44%, 19dvh), calc(51.3% - 78px)); }
 }
 .eyebrow {
   flex: none;
@@ -324,7 +337,10 @@ body {
    the nearest row) sits on the scene's bottom edge, so the lanterns stay
    in view above the sheet and only sky is cropped off the top. The header
    text keeps its plate position (--sky, plate px) but never rises above
-   18px from the top. */
+   26px from the top, and a night-sky fade (::after) sits behind it so,
+   however much sky the crop took, the header reads as in the sky and the
+   scene blends into Safari's status band instead of a hard cut through
+   the castle wall (founder Safari check 2026-12-01). */
 .pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); display: flex; flex-direction: column; }
 .pool-plate {
   position: relative;
@@ -335,6 +351,17 @@ body {
   container-type: size;
   --f: 550;
   --sky: 133;
+}
+.pool-plate::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: min(150px, 34%);
+  background: linear-gradient(to bottom, #111733 0%, rgba(17, 23, 51, .82) 40%, rgba(17, 23, 51, 0) 100%);
+  z-index: 3;
+  pointer-events: none;
 }
 .pool-plate > .pool, .pool-plate > .pool-sky {
   --wp: max(100cqw, calc(100cqh * 390 / var(--f)));
@@ -350,7 +377,7 @@ body {
 .pool { position: absolute; inset: 0; overflow: hidden; }
 .pool-plate > .pool-sky {
   inset: auto 0;
-  top: max(18px, calc(100cqh - (var(--f) - var(--sky)) * var(--wp) / 390));
+  top: max(26px, calc(100cqh - (var(--f) - var(--sky)) * var(--wp) / 390));
   padding-top: 0;
 }
 .pool-sky {
@@ -443,7 +470,9 @@ body {
   border: 1.5px solid var(--gold); /* #E2B46E */
   background: #fff;
   padding: 0 14px;
-  font: 700 15px Allo, Nunito, system-ui, sans-serif;
+  /* 16px, not 15: iOS Safari zooms the whole page into any field under
+     16px when it's focused, and leaves it zoomed (edges cut off) */
+  font: 700 16px Allo, Nunito, system-ui, sans-serif;
   color: var(--brown);
   caret-color: var(--orange);
   outline: none;
