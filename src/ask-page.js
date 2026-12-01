@@ -8,10 +8,11 @@
  * the `ask-page` edge function.
  *
  * THE KEY IS THE ONLY SECRET. It is read from the URL fragment (never sent
- * to this site's server), the fragment is cleared at once, and the key then
- * lives in memory only: never in storage, the title, a URL or the referrer
- * (the page sets no-referrer). It leaves the browser in exactly one place:
- * the JSON body of a POST to the ask-page function.
+ * to this site's server) and stays there, so a reload still opens the du‘ā
+ * (founder decision 2026-12-01: the visitor already has the link, and the
+ * page's no-referrer policy keeps it from other sites). It is never put in
+ * storage, the title, a query string or the referrer. It leaves the browser
+ * in exactly one place: the JSON body of a POST to the ask-page function.
  *
  * NO TRACKING. The server counts page opened / Ameen / name. This file
  * fetches nothing but the ask-page endpoint (the page's own catalog.json is
@@ -392,15 +393,15 @@
 
   /**
    * env: { document, shell, body, url, key, fetch, storage, randomBytes,
-   * hash, clearHash(), setTitle(t), reducedMotion, lanterns(root),
+   * hash, setTitle(t), reducedMotion, lanterns(root),
    * navigate(url), catalog() → Promise<catalog> }.
    * Resolves once the first page is drawn.
    */
   function start(env) {
     var doc = env.document;
     var api = createApi({ url: env.url, key: env.key, fetch: env.fetch });
+    // The fragment is left as it is (founder 2026-12-01): a reload reads it again.
     var key = parseKey(env.hash);
-    if (env.hash) env.clearHash();
     var browser = null;
     var catalogP = null;
 

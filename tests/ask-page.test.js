@@ -106,6 +106,7 @@ function env(over) {
       storage: memoryStorage(),
       randomBytes: (n) => Array.from({ length: n }, (_, i) => (i * 37 + 11) % 256),
       hash: '#' + KEY,
+      // The old address-bar clear (removed 2026-12-01), kept as a spy: the page must never call it.
       clearHash: () => cleared++,
       setTitle: (t) => titles.push(t),
       reducedMotion: false,
@@ -180,9 +181,14 @@ for (const [state, view, title, pool] of [
   });
 }
 
-test('2: the hash is cleared at once; the key never reaches storage, the title or the URL', async () => {
+// Founder decision 2026-12-01 (SIMFIX B3): the key STAYS in the address
+// bar's fragment, so a reload (pull-to-refresh, iOS restoring the tab)
+// still opens the du‘ā. The visitor already has the link, and the page's
+// no-referrer policy keeps it from other sites. It never reaches the title,
+// storage, a query string or a referrer.
+test('2: the key stays in the fragment (founder 2026-12-01); it is never in the title, storage, a query string or a referrer', async () => {
   const { e } = await started();
-  assert.equal(e.cleared(), 1);
+  assert.equal(e.cleared(), 0, 'the fragment is never cleared');
   await click(byBtn(e.shell, 'ameen'));
   await click(byId(e.shell, 'nameLink'));
   byId(e.shell, 'nameInput').value = 'Maryam';
@@ -192,9 +198,30 @@ test('2: the hash is cleared at once; the key never reaches storage, the title o
   for (const t of e.titles) assert.ok(!t.includes(KEY), t);
   for (const c of e.fetch.calls) {
     assert.equal(c.url, URL, 'the key never rides in the URL');
+    assert.ok(!c.url.includes('?'), 'no query string');
     assert.equal(c.body.key, KEY);
   }
   assert.equal(e.fetch.calls.length, 3);
+});
+
+// SIMFIX B3 (sim 2026-12-01, X3): Safari ↻ on an OPEN link showed "This
+// du‘ā is closed." because the first load had cleared the fragment, so the
+// reload found no key. The browser's address bar is modelled here: the old
+// page's clearHash() emptied it; a reload re-runs start() with whatever the
+// address bar still holds.
+test('2: a reload of an open link (start() again with the address bar as left) shows the open page, not closed', async () => {
+  const bar = { hash: '#' + KEY };
+  const storage = memoryStorage();
+  const load = () => started({ storage, hash: bar.hash, clearHash: () => { bar.hash = ''; } });
+  const first = await load();
+  assert.ok(byBtn(first.e.shell, 'ameen'), 'first load: A3');
+  assert.equal(bar.hash, '#' + KEY, 'the key is still in the address bar');
+  const reload = await load();
+  assert.equal(reload.e.fetch.calls.length, 1, 'the reload asks the server for the same key');
+  assert.deepEqual(reload.e.fetch.calls[0].body, { action: 'view', key: KEY });
+  assert.equal(byClass(reload.e.shell, 'hero').length, 1, 'the reload shows A3');
+  assert.ok(byBtn(reload.e.shell, 'ameen'), 'Ameen is still there');
+  assert.notEqual(text(reload.e.shell, 'title'), 'This du‘ā is closed.');
 });
 
 test('2: the title is the page’s own words, never the key (named and name-off)', async () => {
