@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "names": {
+    "1": {
+      "ar": "اللَّهُ",
+      "tr": "Allāh"
+    },
+    "2": {
+      "ar": "الرَّحْمَنُ",
+      "tr": "Ar‑Raḥmān"
+    },
+    "3": {
+      "ar": "الرَّحِيمُ",
+      "tr": "Ar‑Raḥīm"
+    },
+    "4": {
+      "ar": "الْمَلِكُ",
+      "tr": "Al‑Malik"
+    },
+    "5": {
+      "ar": "الْقُدُّوسُ",
+      "tr": "Al‑Quddūs"
+    },
+    "6": {
+      "ar": "السَّلَامُ",
+      "tr": "As‑Salām"
+    },
+    "7": {
+      "ar": "الْمُؤْمِنُ",
+      "tr": "Al‑Mu’min"
+    },
+    "8": {
+      "ar": "الْعَزِيزُ",
+      "tr": "Al‑‘Azīz"
+    },
+    "9": {
+      "ar": "الْجَبَّارُ",
+      "tr": "Al‑Jabbār"
+    },
+    "10": {
+      "ar": "الْخَالِقُ",
+      "tr": "Al‑Khāliq"
+    },
+    "11": {
+      "ar": "الْغَفَّارُ",
+      "tr": "Al‑Ghaffār"
+    },
+    "12": {
+      "ar": "الْوَهَّابُ",
+      "tr": "Al‑Wahhāb"
+    },
+    "13": {
+      "ar": "الرَّزَّاقُ",
+      "tr": "Ar‑Razzāq"
+    },
+    "14": {
+      "ar": "الْعَلِيمُ",
+      "tr": "Al‑‘Alīm"
+    },
+    "15": {
+      "ar": "الْحَيُّ",
+      "tr": "Al‑Ḥayy"
+    },
+    "16": {
+      "ar": "الْقَيُّومُ",
+      "tr": "Al‑Qayyūm"
+    },
+    "17": {
+      "ar": "النُّورُ",
+      "tr": "An‑Nūr"
+    },
+    "18": {
+      "ar": "الْمُهَيْمِنُ",
+      "tr": "Al‑Muhaymin"
+    },
+    "19": {
+      "ar": "الْمُتَكَبِّرُ",
+      "tr": "Al‑Mutakabbir"
+    },
+    "20": {
+      "ar": "الْبَارِئُ",
+      "tr": "Al‑Bāri’"
+    },
+    "21": {
+      "ar": "الْمُصَوِّرُ",
+      "tr": "Al‑Muṣawwir"
+    },
+    "22": {
+      "ar": "الْقَهَّارُ",
+      "tr": "Al‑Qahhār"
+    },
+    "23": {
+      "ar": "الْفَتَّاحُ",
+      "tr": "Al‑Fattāḥ"
+    },
+    "24": {
+      "ar": "الْقَابِضُ",
+      "tr": "Al‑Qābiḍ"
+    },
+    "25": {
+      "ar": "الْبَاسِطُ",
+      "tr": "Al‑Bāsiṭ"
+    },
+    "26": {
+      "ar": "الْحَكِيمُ",
+      "tr": "Al‑Ḥakīm"
+    },
+    "27": {
+      "ar": "الْوَدُودُ",
+      "tr": "Al‑Wadūd"
+    },
+    "28": {
+      "ar": "الشَّكُورُ",
+      "tr": "Ash‑Shakūr"
+    },
+    "29": {
+      "ar": "الْحَلِيمُ",
+      "tr": "Al‑Ḥalīm"
+    },
+    "30": {
+      "ar": "الْكَرِيمُ",
+      "tr": "Al‑Karīm"
+    },
+    "31": {
+      "ar": "التَّوَّابُ",
+      "tr": "At‑Tawwāb"
+    },
+    "32": {
+      "ar": "الصَّبُورُ",
+      "tr": "Aṣ‑Ṣabūr"
+    },
+    "33": {
+      "ar": "الْهَادِي",
+      "tr": "Al‑Hādī"
+    },
+    "34": {
+      "ar": "الصَّمَدُ",
+      "tr": "Aṣ‑Ṣamad"
+    },
+    "35": {
+      "ar": "الْوَكِيلُ",
+      "tr": "Al‑Wakīl"
+    },
+    "36": {
+      "ar": "اللَّطِيفُ",
+      "tr": "Al‑Laṭīf"
+    },
+    "37": {
+      "ar": "الْمُجِيبُ",
+      "tr": "Al‑Mujīb"
+    },
+    "38": {
+      "ar": "الشَّافِي",
+      "tr": "Ash‑Shāfī"
+    },
+    "39": {
+      "ar": "الْحَفِيظُ",
+      "tr": "Al‑Ḥafīẓ"
+    },
+    "40": {
+      "ar": "الرَّقِيبُ",
+      "tr": "Ar‑Raqīb"
+    },
+    "41": {
+      "ar": "الْخَافِضُ",
+      "tr": "Al‑Khāfiḍ"
+    },
+    "42": {
+      "ar": "الرَّافِعُ",
+      "tr": "Ar‑Rāfi‘"
+    },
+    "43": {
+      "ar": "الْمُعِزُّ",
+      "tr": "Al‑Mu‘izz"
+    },
+    "44": {
+      "ar": "الْمُذِلُّ",
+      "tr": "Al‑Mudhill"
+    },
+    "45": {
+      "ar": "السَّمِيعُ",
+      "tr": "As‑Samī‘"
+    },
+    "46": {
+      "ar": "الْبَصِيرُ",
+      "tr": "Al‑Baṣīr"
+    },
+    "47": {
+      "ar": "الْحَكَمُ",
+      "tr": "Al‑Ḥakam"
+    },
+    "48": {
+      "ar": "الْعَدْلُ",
+      "tr": "Al‑‘Adl"
+    },
+    "49": {
+      "ar": "الْخَبِيرُ",
+      "tr": "Al‑Khabīr"
+    },
+    "50": {
+      "ar": "الْعَظِيمُ",
+      "tr": "Al‑‘Aẓīm"
+    },
+    "51": {
+      "ar": "الْغَفُورُ",
+      "tr": "Al‑Ghafūr"
+    },
+    "52": {
+      "ar": "الْعَلِيُّ",
+      "tr": "Al‑‘Aliyy"
+    },
+    "53": {
+      "ar": "الْكَبِيرُ",
+      "tr": "Al‑Kabīr"
+    },
+    "54": {
+      "ar": "الْمُقِيتُ",
+      "tr": "Al‑Muqīt"
+    },
+    "55": {
+      "ar": "الْحَسِيبُ",
+      "tr": "Al‑Ḥasīb"
+    },
+    "56": {
+      "ar": "الْجَلِيلُ",
+      "tr": "Al‑Jalīl"
+    },
+    "57": {
+      "ar": "الْوَاسِعُ",
+      "tr": "Al‑Wāsi‘"
+    },
+    "58": {
+      "ar": "الْمَجِيدُ",
+      "tr": "Al‑Majīd"
+    },
+    "59": {
+      "ar": "الْبَاعِثُ",
+      "tr": "Al‑Bā‘ith"
+    },
+    "60": {
+      "ar": "الشَّهِيدُ",
+      "tr": "Ash‑Shahīd"
+    },
+    "61": {
+      "ar": "الْحَقُّ",
+      "tr": "Al‑Ḥaqq"
+    },
+    "62": {
+      "ar": "الْقَوِيُّ",
+      "tr": "Al‑Qawiyy"
+    },
+    "63": {
+      "ar": "الْمَتِينُ",
+      "tr": "Al‑Matīn"
+    },
+    "64": {
+      "ar": "الْوَلِيُّ",
+      "tr": "Al‑Waliyy"
+    },
+    "65": {
+      "ar": "الْحَمِيدُ",
+      "tr": "Al‑Ḥamīd"
+    },
+    "66": {
+      "ar": "الْمُحْصِي",
+      "tr": "Al‑Muḥṣī"
+    },
+    "67": {
+      "ar": "الْمُبْدِئُ",
+      "tr": "Al‑Mubdi’"
+    },
+    "68": {
+      "ar": "الْمُعِيدُ",
+      "tr": "Al‑Mu‘īd"
+    },
+    "69": {
+      "ar": "الْمُحْيِي",
+      "tr": "Al‑Muḥyī"
+    },
+    "70": {
+      "ar": "الْمُمِيتُ",
+      "tr": "Al‑Mumīt"
+    },
+    "71": {
+      "ar": "الْوَاجِدُ",
+      "tr": "Al‑Wājid"
+    },
+    "72": {
+      "ar": "الْمَاجِدُ",
+      "tr": "Al‑Mājid"
+    },
+    "73": {
+      "ar": "الْوَاحِدُ",
+      "tr": "Al‑Wāḥid"
+    },
+    "74": {
+      "ar": "الْأَحَدُ",
+      "tr": "Al‑Aḥad"
+    },
+    "75": {
+      "ar": "الْقَادِرُ",
+      "tr": "Al‑Qādir"
+    },
+    "76": {
+      "ar": "الْمُقْتَدِرُ",
+      "tr": "Al‑Muqtadir"
+    },
+    "77": {
+      "ar": "الْمُقَدِّمُ",
+      "tr": "Al‑Muqaddim"
+    },
+    "78": {
+      "ar": "الْمُؤَخِّرُ",
+      "tr": "Al‑Mu’akhkhir"
+    },
+    "79": {
+      "ar": "الْأَوَّلُ",
+      "tr": "Al‑Awwal"
+    },
+    "80": {
+      "ar": "الْآخِرُ",
+      "tr": "Al‑Ākhir"
+    },
+    "81": {
+      "ar": "الظَّاهِرُ",
+      "tr": "Aẓ‑Ẓāhir"
+    },
+    "82": {
+      "ar": "الْبَاطِنُ",
+      "tr": "Al‑Bāṭin"
+    },
+    "83": {
+      "ar": "الْوَالِي",
+      "tr": "Al‑Wālī"
+    },
+    "84": {
+      "ar": "الْمُتَعَالِ",
+      "tr": "Al‑Muta‘āli"
+    },
+    "85": {
+      "ar": "الْبَرُّ",
+      "tr": "Al‑Barr"
+    },
+    "86": {
+      "ar": "الْعَفُوُّ",
+      "tr": "Al‑‘Afuww"
+    },
+    "87": {
+      "ar": "الرَّءُوفُ",
+      "tr": "Ar‑Ra’ūf"
+    },
+    "88": {
+      "ar": "مَالِكُ الْمُلْكِ",
+      "tr": "Mālik al‑Mulk"
+    },
+    "89": {
+      "ar": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+      "tr": "Dhul‑Jalāli wal‑Ikrām"
+    },
+    "90": {
+      "ar": "الْمُقْسِطُ",
+      "tr": "Al‑Muqsiṭ"
+    },
+    "91": {
+      "ar": "الْجَامِعُ",
+      "tr": "Al‑Jāmi‘"
+    },
+    "92": {
+      "ar": "الْغَنِيُّ",
+      "tr": "Al‑Ghaniyy"
+    },
+    "93": {
+      "ar": "الْمُغْنِي",
+      "tr": "Al‑Mughnī"
+    },
+    "94": {
+      "ar": "الْمَانِعُ",
+      "tr": "Al‑Māni‘"
+    },
+    "95": {
+      "ar": "الضَّارُّ",
+      "tr": "Aḍ‑Ḍārr"
+    },
+    "96": {
+      "ar": "النَّافِعُ",
+      "tr": "An‑Nāfi‘"
+    },
+    "97": {
+      "ar": "الْبَدِيعُ",
+      "tr": "Al‑Badī‘"
+    },
+    "98": {
+      "ar": "الْبَاقِي",
+      "tr": "Al‑Bāqī"
+    },
+    "99": {
+      "ar": "الرَّشِيدُ",
+      "tr": "Ar‑Rashīd"
+    }
+  },
+  "duas": {
+    "anxiety-1": {
+      "ar_lines": [
+        "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ،",
+        "وَالْعَجْزِ وَالْكَسَلِ،",
+        "وَالْبُخْلِ وَالْجُبْنِ،",
+        "وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ"
+      ],
+      "tr": "Allahumma inni a'udhu bika minal-hammi wal-hazani, wal-'ajzi wal-kasali, wal-bukhli wal-jubni, wa dhala'id-dayni wa ghalabatir-rijal",
+      "en": "O Allah, I seek refuge in You from anxiety and grief, from weakness and laziness, from miserliness and cowardice, from being overcome by debt and the oppression of people.",
+      "source": "The Prophet’s du‘ā ﷺ · Bukhārī 6363"
+    },
+    "anxiety-5": {
+      "ar_lines": [
+        "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ سَهْلًا إِذَا شِئْتَ"
+      ],
+      "tr": "Allahumma la sahla illa ma ja'altahu sahlan wa anta taj'alul-hazna sahlan idha shi'ta",
+      "en": "O Allah, there is no ease except in what You make easy, and You make the difficult easy when You will.",
+      "source": "The Prophet’s du‘ā ﷺ · Ibn Ḥibbān 974"
+    },
+    "family-1": {
+      "ar_lines": [
+        "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"
+      ],
+      "tr": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj'alna lilmuttaqina imama",
+      "en": "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader for the righteous.",
+      "source": "Qur’ān 25:74"
+    },
+    "family-3": {
+      "ar_lines": [
+        "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"
+      ],
+      "tr": "Rabbir-hamhuma kama rabbayani saghira",
+      "en": "My Lord, have mercy upon them as they brought me up when I was small.",
+      "source": "Qur’ān 17:24"
+    },
+    "general-3": {
+      "ar_lines": [
+        "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+      ],
+      "tr": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar",
+      "en": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+      "source": "Qur’ān 2:201"
+    },
+    "grief-1": {
+      "ar_lines": [
+        "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ،",
+        "اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا"
+      ],
+      "tr": "Inna lillahi wa inna ilayhi raji'un. Allahumma'jurni fi musibati wa akhlif li khayran minha",
+      "en": "Indeed we belong to Allah, and to Him we shall return. O Allah, reward me in my affliction and replace it with something better.",
+      "source": "Taught by the Prophet ﷺ · Muslim 918"
+    },
+    "grief-3": {
+      "ar_lines": [
+        "اللَّهُمَّ اغْفِرْ لِي وَلَهُ وَأَعْقِبْنِي مِنْهُ عُقْبَى حَسَنَةً"
+      ],
+      "tr": "Allahummaghfir li wa lahu wa a'qibni minhu 'uqba hasanah",
+      "en": "O Allah, forgive me and him, and give me a good replacement after him.",
+      "source": "The Prophet’s du‘ā ﷺ · Muslim 919"
+    },
+    "illness-1": {
+      "ar_lines": [
+        "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ،",
+        "اشْفِ وَأَنْتَ الشَّافِي،",
+        "لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ،",
+        "شِفَاءً لاَ يُغَادِرُ سَقَمًا"
+      ],
+      "tr": "Adh-hibil-ba'sa Rabban-nas, ishfi wa antash-shafi, la shifa'a illa shifa'uk, shifa'an la yughadiru saqama",
+      "en": "Take away the disease, O the Lord of the people! Cure, as You are the One Who cures. There is no cure but Yours, a cure that leaves no disease.",
+      "source": "The Prophet’s du‘ā ﷺ · Bukhārī 5675"
+    },
+    "loneliness-3": {
+      "ar_lines": [
+        "اللَّهُمَّ أَنْتَ رَبِّي،",
+        "لاَ إِلَهَ إِلاَّ أَنْتَ،",
+        "خَلَقْتَنِي وَأَنَا عَبْدُكَ،",
+        "وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ،",
+        "أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ،",
+        "أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي،",
+        "فَاغْفِرْ لِي،",
+        "فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ"
+      ],
+      "tr": "Allahumma anta rabbi, la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika masta-ta'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya wa abu'u laka bidhanbi, faghfir li, fa innahu la yaghfiru-dh-dhunuba illa ant",
+      "en": "O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You.",
+      "source": "The Prophet’s du‘ā ﷺ · Bukhārī 6306"
+    },
+    "parenting-1": {
+      "ar_lines": [
+        "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ"
+      ],
+      "tr": "Rabbij-'alni muqimas-salati wa min dhurriyyati, Rabbana wa taqabbal du'a'",
+      "en": "My Lord! Make me and those ˹believers˺ of my descendants keep up prayer. Our Lord! Accept my prayers.",
+      "source": "Qur’ān 14:40"
+    },
+    "parenting-2": {
+      "ar_lines": [
+        "رَبِّ هَبْ لِى مِن لَّدُنكَ ذُرِّيَّةًۭ طَيِّبَةً ۖ إِنَّكَ سَمِيعُ ٱلدُّعَآءِ"
+      ],
+      "tr": "Rabbi hab li min ladunka dhurriyyatan tayyibah, innaka sami'ud-du'a'",
+      "en": "My Lord! Grant me—by your grace—righteous offspring. You are certainly the Hearer of ˹all˺ prayers.",
+      "source": "Qur’ān 3:38"
+    },
+    "work-1": {
+      "ar_lines": [
+        "رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍۢ فَقِيرٌۭ"
+      ],
+      "tr": "Rabbi inni lima anzalta ilayya min khayrin faqir",
+      "en": "My Lord! I am truly in desperate need of whatever provision You may have in store for me.",
+      "source": "Qur’ān 28:24"
+    },
+    "work-2": {
+      "ar_lines": [
+        "اللَّهُمَّ اكْفِنِي بِحَلاَلِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ"
+      ],
+      "tr": "Allahumma akfini bihalalika 'an haramika, wa aghnini bifadlika 'amman siwak",
+      "en": "O Allah, suffice me with Your lawful against Your prohibited, and make me independent of all besides You.",
+      "source": "The Prophet’s du‘ā ﷺ · Tirmidhī 3563"
+    }
+  }
+}

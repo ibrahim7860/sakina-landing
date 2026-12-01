@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Section 2c "Ask others for du‘ā": their page. A link is
+     https://sakina.page/a/#<key>; the key lives in the fragment (never sent
+     to this site), is cleared from the address bar at once and leaves the
+     browser only in the POST to the ask-page function (src/ask-page.js).
+     Kept out of search; no referrer; no analytics. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Please make du‘ā</title>
+<!-- One shared preview for every link (never the outcome, never a name). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sakina">
+<meta property="og:title" content="Please make du‘ā">
+<meta property="og:description" content="Say the du‘ā, then Ameen. No app needed.">
+<meta property="og:image" content="https://sakina.page/a/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="آمين — Please make du‘ā. Say it, then Ameen.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Please make du‘ā">
+<meta name="twitter:description" content="Say the du‘ā, then Ameen. No app needed.">
+<meta name="twitter:image" content="https://sakina.page/a/og.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/lab_parts_full.css">
+<link rel="stylesheet" href="styles.css">
+<script src="assets/preload-fonts.js"></script>
+</head>
+<body>
+<div class="page-shell ask-loading" id="shell"></div>
+
+<script src="assets/lab_parts.js"></script>
+<script src="../src/ask-page.js"></script>
+<script>
+  // The anon key is public by design (it ships inside every app build); the
+  // ask-page function refuses any Origin but https://sakina.page (and
+  // localhost for development), rate-limits per network and only ever reads
+  // one link by its key. The SERVICE-ROLE key must never appear here.
+  //
+  // window.SAKINA_ASK_CONFIG ({url, key}) exists for local tests only: a
+  // test browser injects it before this script runs. Nothing on the page or
+  // in the URL can set it.
+  (function () {
+    var A = window.SakinaAskPage;
+    var shell = document.getElementById('shell');
+    if (!A || !shell) return;
+    var cfg = window.SAKINA_ASK_CONFIG || {};
+    // A second link opened in this same tab only changes the fragment (the
+    // page is /a/ once its key is cleared), which loads nothing: reload so
+    // the new key is read like any first visit.
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash.length > 1) window.location.reload();
+    });
+    var storage = null;
+    try {
+      storage = window.localStorage;
+    } catch (_) {
+      storage = null;
+    }
+    A.start({
+      document: document,
+      shell: shell,
+      body: document.body,
+      url: cfg.url || 'https://smhvsqrxqoehqncphjrq.supabase.co/functions/v1/ask-page',
+      key: cfg.key || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtaHZzcXJ4cW9laHFuY3BoanJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1ODI3MDYsImV4cCI6MjA5MTE1ODcwNn0.O3uHbbD4NhTVWJVdQFIg0OIGhfzYHRc9Tz4o2EAh05Y',
+      fetch: window.fetch.bind(window),
+      storage: storage,
+      randomBytes: function (n) {
+        var a = new Uint8Array(n);
+        window.crypto.getRandomValues(a);
+        return a;
+      },
+      hash: window.location.hash,
+      clearHash: function () {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      },
+      setTitle: function (t) {
+        document.title = t;
+      },
+      reducedMotion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches),
+      lanterns: function (root) {
+        if (window.SakinaLanterns && window.SakinaLanterns.render) window.SakinaLanterns.render(root);
+      },
+      navigate: function (u) {
+        window.location.href = u;
+      },
+      catalog: function () {
+        return window.fetch('catalog.json', { credentials: 'omit' }).then(function (r) {
+          if (!r.ok) throw new Error('catalog ' + r.status);
+          return r.json();
+        });
+      }
+    });
+  })();
+</script>
+</body>
+</html>
