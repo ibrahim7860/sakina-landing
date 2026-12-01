@@ -329,24 +329,26 @@ body {
 /* Mobile fit 2026-12-01 (founder: "the edges are cut off"): the plate
    used to be sized by HEIGHT, so on any phone wider than 390:844 (every
    phone in Safari, once its bars take their share) it left navy bars down
-   both sides. Now .pool-wrap is a column: the scene (.pool-plate, a size
-   container) takes the space above the sheet, and the sheet sits in flow
-   at the bottom (28px over the scene for its rounded top). The painted
-   390x844 plate (.pool, the lantern renderer's own box) covers the scene's
-   WIDTH always, and is anchored by its lanterns: plate-y --f (just below
-   the nearest row) sits on the scene's bottom edge, so the lanterns stay
-   in view above the sheet and only sky is cropped off the top. The header
+   both sides. Now the scene (.pool-plate, a size container) fills the
+   whole page BEHIND the sheet, and the sheet sits in flow at the bottom.
+   The painted 390x844 plate (.pool, the lantern renderer's own box)
+   covers the scene's WIDTH always, and is anchored by its lanterns:
+   plate-y --f (just below the nearest row) sits on --ay, the line 28px
+   under the sheet's top (--sheet: its height, measured in
+   src/ask-page.js), so the lanterns stay in view above the sheet and only
+   sky is cropped off the top. The scene runs on under the sheet: on A4
+   the sheet rises 3.4s after the lantern drops, and until then the
+   whole courtyard shows (a scene that stopped at the sheet line left a
+   blank navy band and a hard cut there, founder 2026-12-01). The header
    text keeps its plate position (--sky, plate px) but never rises above
    26px from the top, and a night-sky fade (::after) sits behind it so,
    however much sky the crop took, the header reads as in the sky and the
    scene blends into Safari's status band instead of a hard cut through
-   the castle wall (founder Safari check 2026-12-01). */
-.pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); display: flex; flex-direction: column; }
+   the castle wall. */
+.pool-wrap { position: relative; flex: 1; overflow: hidden; background: var(--night); display: flex; flex-direction: column; justify-content: flex-end; --sheet: 300px; }
 .pool-plate {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 160px;
-  margin-bottom: -28px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   container-type: size;
   --f: 550;
@@ -364,12 +366,14 @@ body {
   pointer-events: none;
 }
 .pool-plate > .pool, .pool-plate > .pool-sky {
-  --wp: max(100cqw, calc(100cqh * 390 / var(--f)));
+  /* the anchor line, and a width that also lets plate-y --f reach it */
+  --ay: max(160px, calc(100cqh - var(--sheet) + 28px));
+  --wp: max(100cqw, calc(var(--ay) * 390 / var(--f)));
 }
 .pool-plate > .pool {
   inset: auto;
   left: 50%;
-  top: calc(100cqh - var(--f) * var(--wp) / 390);
+  top: calc(var(--ay) - var(--f) * var(--wp) / 390);
   width: var(--wp);
   aspect-ratio: 390 / 844;
   transform: translateX(-50%);
@@ -377,7 +381,7 @@ body {
 .pool { position: absolute; inset: 0; overflow: hidden; }
 .pool-plate > .pool-sky {
   inset: auto 0;
-  top: max(26px, calc(100cqh - (var(--f) - var(--sky)) * var(--wp) / 390));
+  top: max(26px, calc(var(--ay) - (var(--f) - var(--sky)) * var(--wp) / 390));
   padding-top: 0;
 }
 .pool-sky {

@@ -359,6 +359,23 @@
     paint();
   }
 
+  /**
+   * The pool scene runs full height behind the sheet and anchors its
+   * lanterns on the sheet's top, so it needs the sheet's height (--sheet
+   * on the wrap). Kept current as the sheet grows (the name field) or the
+   * screen resizes; offsetHeight ignores the rise animation's transform.
+   * Without the measurement (a test DOM) the CSS default stands.
+   */
+  function sheetHeight(doc, wrap, sheet) {
+    function paint() {
+      if (typeof sheet.offsetHeight !== 'number' || !wrap.style || !wrap.style.setProperty) return;
+      wrap.style.setProperty('--sheet', sheet.offsetHeight + 'px');
+    }
+    var win = doc.defaultView;
+    if (win && typeof win.ResizeObserver === 'function') new win.ResizeObserver(paint).observe(sheet);
+    paint();
+  }
+
   /** A4 / A4b: joined.html's pool + sheet. */
   function drawJoined(doc, shell, m, animate) {
     var wrap = el(doc, 'div', { class: 'pool-wrap' });
@@ -392,6 +409,7 @@
     var hint = add(sheet, el(doc, 'p', { class: 'name-hint', id: 'nameHint' }, m.asker ? COPY.nameHintNamed(m.asker) : COPY.nameHintNameOff));
     var done = add(sheet, el(doc, 'p', { class: 'name-done', id: 'nameDone' }));
     add(shell, wrap);
+    sheetHeight(doc, wrap, sheet);
     return { root: wrap, ownDua: own, link: link, row: row, input: input, leave: leave, hint: hint, done: done };
   }
 
@@ -418,6 +436,7 @@
     slot(sheet, 'p', 'closed-line', 'closedLine', m.closedLine, 'color:var(--brown2);');
     var btn = add(sheet, el(doc, 'button', { class: 'btn orange', id: button.id, 'data-btn': button.data, type: 'button' }, button.label));
     add(shell, wrap);
+    sheetHeight(doc, wrap, sheet);
     return { root: wrap, button: btn };
   }
 
