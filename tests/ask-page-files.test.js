@@ -71,7 +71,9 @@ test('2: noindex,nofollow and no-referrer; a fixed title', () => {
 test('2: the key is read from the fragment only; config is injected, never from the query string', () => {
   const html = page();
   assert.match(html, /hash: window\.location\.hash/);
-  assert.match(html, /history\.replaceState\(null, '', window\.location\.pathname \+ window\.location\.search\)/);
+  // Founder decision 2026-12-01 (SIMFIX B3): the key stays in the fragment
+  // so a reload stays open; nothing rewrites the address bar.
+  assert.doesNotMatch(html, /replaceState|pushState|clearHash/);
   assert.doesNotMatch(html, /location\.search\)?\s*[.;]?\s*(get|URLSearchParams)/);
   assert.doesNotMatch(html, /URLSearchParams|searchParams/);
   assert.match(html, /window\.SAKINA_ASK_CONFIG/);

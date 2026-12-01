@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Section 2c "Ask others for du‘ā": their page. A link is
      https://sakina.page/a/#<key>; the key lives in the fragment (never sent
-     to this site), is cleared from the address bar at once and leaves the
-     browser only in the POST to the ask-page function (src/ask-page.js).
+     to this site) and stays there, so a reload still opens the du‘ā
+     (founder decision 2026-12-01). It leaves the browser only in the POST
+     to the ask-page function (src/ask-page.js).
      Kept out of search; no referrer; no analytics. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -49,9 +50,9 @@
     var shell = document.getElementById('shell');
     if (!A || !shell) return;
     var cfg = window.SAKINA_ASK_CONFIG || {};
-    // A second link opened in this same tab only changes the fragment (the
-    // page is /a/ once its key is cleared), which loads nothing: reload so
-    // the new key is read like any first visit.
+    // A second link opened in this same tab only changes the fragment
+    // (/a/#key1 → /a/#key2), which loads nothing: reload so the new key is
+    // read like any first visit.
     window.addEventListener('hashchange', function () {
       if (window.location.hash.length > 1) window.location.reload();
     });
@@ -75,9 +76,6 @@
         return a;
       },
       hash: window.location.hash,
-      clearHash: function () {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      },
       setTitle: function (t) {
         document.title = t;
       },
