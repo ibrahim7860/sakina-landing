@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The invite page (founder 2026-12-02). The app's "Invite a friend"
+     shares https://sakina.page/r/#<code>. GitHub Pages cannot route /r/CODE
+     to one page, so the code rides in the fragment (as /a/#key does);
+     ?c=CODE works too. "Open in Sakina" tries sakina://r/<code>, which the
+     app captures and applies at sign-up; otherwise, the stores.
+     Kept out of search; no referrer; no analytics. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>You're invited to Sakina</title>
+<meta name="description" content="A friend invited you to Sakina — a daily moment of Islamic reflection.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sakina">
+<meta property="og:title" content="You're invited to Sakina">
+<meta property="og:description" content="A friend invited you to Sakina — a daily moment of Islamic reflection.">
+<meta property="og:image" content="https://sakina.page/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You're invited to Sakina">
+<meta name="twitter:image" content="https://sakina.page/assets/og-image.png">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* The homepage's palette and type (index.html :root). */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FBF7F2;
+    --emerald: #1B6B4A;
+    --emerald-light: #2a8560;
+    --gold: #C8985E;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --card-bg: #FFFFFF;
+  }
+  [hidden] { display: none !important; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  main {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 24px 56px;
+    text-align: center;
+    min-height: 100vh;
+  }
+  /* The homepage hero's geometric pattern. */
+  main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(-45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px);
+    pointer-events: none;
+  }
+  .inner { position: relative; max-width: 460px; margin: 0 auto; }
+  .icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    margin: 0 auto 24px;
+    display: block;
+    box-shadow: 0 8px 32px rgba(27,107,74,0.18);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+  .code-card {
+    background: var(--card-bg);
+    border: 1.5px dashed rgba(27,107,74,0.35);
+    border-radius: 18px;
+    padding: 18px 20px 20px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(27,107,74,0.06);
+  }
+  .code-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .code {
+    font-size: clamp(1.9rem, 10vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--emerald);
+    margin: 4px 0 12px;
+    overflow-wrap: anywhere;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .copy-btn {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--emerald);
+    background: rgba(27,107,74,0.08);
+    border: none;
+    border-radius: 999px;
+    padding: 9px 26px;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .open-btn {
+    display: block;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--emerald);
+    border-radius: 16px;
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 6px 22px rgba(27,107,74,0.22);
+  }
+  .open-btn:active { background: var(--emerald-light); }
+  .missing { color: var(--muted); margin-bottom: 28px; }
+  /* The homepage's store row (index.html .store-row / .store-btn). */
+  .store-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px 22px;
+    margin-bottom: 28px;
+  }
+  .store-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+  .store-btn img { height: 52px; width: auto; display: block; }
+  .store-btn.is-soon { cursor: default; }
+  .store-btn.is-soon img { filter: grayscale(1); opacity: 0.42; }
+  .soon-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .already { font-size: 0.95rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="inner">
+    <img class="icon" src="../assets/logo.png" alt="Sakina app icon">
+    <h1>You're invited to Sakina</h1>
+    <p class="lead">A daily moment of Islamic reflection.</p>
+
+    <div id="invite-has-code">
+      <div class="code-card">
+        <p class="code-label">Your invite code</p>
+        <p class="code" id="invite-code"></p>
+        <button type="button" class="copy-btn" id="invite-copy">Copy</button>
+      </div>
+      <a class="open-btn" id="invite-open" href="sakina://r/">Open in Sakina</a>
+    </div>
+    <p class="missing" id="invite-missing" hidden>This invite link is missing its code. Ask your friend to send it again.</p>
+
+    <div class="store-row">
+      <a class="store-btn" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener">
+        <img src="../assets/app-store-badge.svg" alt="Download Sakina on the App Store">
+      </a>
+      <!-- As on the homepage: not a link until the Play listing is public
+           (README "Turning on Android"). Make it an <a> to the listing then. -->
+      <div class="store-btn is-soon">
+        <img src="../assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play">
+        <span class="soon-tag">Coming soon</span>
+      </div>
+    </div>
+
+    <p class="already">Already have Sakina? Open it and enter this code in Settings › Redeem a code.</p>
+  </div>
+</main>
+
+<script src="../src/invite-page.js"></script>
+<script>
+  (function () {
+    var P = window.SakinaInvitePage;
+    if (!P) return;
+    // A second invite opened in this same tab only changes the fragment
+    // (/r/#CODE1 → /r/#CODE2), which loads nothing: reload to read it.
+    window.addEventListener('hashchange', function () {
+      window.location.reload();
+    });
+    P.start({
+      document: document,
+      hash: window.location.hash,
+      search: window.location.search,
+      clipboard: navigator.clipboard
+    });
+  })();
+</script>
+</body>
+</html>
