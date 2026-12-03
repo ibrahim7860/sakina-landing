@@ -23,7 +23,7 @@ const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 // The app repo's generator output (feat/ask-others-ui 9ed9c771,
 // GEN_ASK_CATALOG=1). Copy the file, then update this hash in the same
 // commit; the app's drift test pins the other side.
-const CATALOG_SHA256 = '51a89562906fd33545c9b8f4193bab4d2aeaebcfc896ef494cf8a4436b6145ee';
+const CATALOG_SHA256 = '0725093b60795d49dc729f578714777ab3714ae9e283c025d97e6d95b9669404';
 // Every id Send can carry: the 11 distinct tile defaults + general-3 +
 // grief-1 + grief-3 (illness-1 is the ill tile's default).
 const REACHABLE = [
