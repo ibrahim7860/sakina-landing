@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The password-reset page (founder 2026-12-08). Sakina's "Reset your
+     password" email links here with ?token_hash=...&type=recovery (the
+     recovery template in Supabase Auth builds it). The page verifies the
+     token, takes a new password and saves it. See src/reset-page.js.
+     Kept out of search; no referrer (the URL carries a one-time token);
+     no analytics. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set a new password · Sakina</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* The homepage's palette and type, as on /r/. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FBF7F2;
+    --emerald: #1B6B4A;
+    --emerald-light: #2a8560;
+    --gold: #C8985E;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --card-bg: #FFFFFF;
+    --error: #A3362B;
+  }
+  [hidden] { display: none !important; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  main {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 24px 56px;
+    text-align: center;
+    min-height: 100vh;
+  }
+  main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(-45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px);
+    pointer-events: none;
+  }
+  .inner { position: relative; max-width: 420px; margin: 0 auto; }
+  .icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 22px;
+    margin: 0 auto 24px;
+    display: block;
+    box-shadow: 0 8px 32px rgba(27,107,74,0.18);
+  }
+  h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 28px; }
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 22px 20px;
+    box-shadow: 0 4px 20px rgba(27,107,74,0.06);
+    text-align: left;
+  }
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  input {
+    font: inherit;
+    font-size: 1.05rem;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(27,107,74,0.25);
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--text);
+    margin-bottom: 18px;
+    min-height: 48px;
+  }
+  input:focus { outline: none; border-color: var(--emerald); background: #fff; }
+  .hint { font-size: 0.9rem; color: var(--muted); margin: -10px 0 18px; }
+  .error { font-size: 0.95rem; color: var(--error); margin: -4px 0 16px; }
+  .save-btn {
+    display: block;
+    width: 100%;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--emerald);
+    border: none;
+    border-radius: 16px;
+    padding: 16px 24px;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(27,107,74,0.22);
+  }
+  .save-btn:active { background: var(--emerald-light); }
+  .save-btn:disabled { opacity: 0.6; cursor: default; }
+  .note { color: var(--muted); font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="inner">
+    <img class="icon" src="../assets/logo.png" alt="Sakina app icon">
+
+    <div id="reset-checking">
+      <h1>Set a new password</h1>
+      <p class="lead">Checking your link…</p>
+    </div>
+
+    <form id="reset-form" hidden novalidate>
+      <h1>Set a new password</h1>
+      <p class="lead">Choose a new password for your Sakina account.</p>
+      <div class="card">
+        <label for="reset-password">New password</label>
+        <input type="password" id="reset-password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">At least 8 characters.</p>
+        <label for="reset-confirm">Confirm new password</label>
+        <input type="password" id="reset-confirm" autocomplete="new-password" minlength="8" required>
+        <p class="error" id="reset-error" role="alert" hidden></p>
+        <button type="submit" class="save-btn" id="reset-submit">Save new password</button>
+      </div>
+    </form>
+
+    <div id="reset-done" hidden>
+      <h1>Password updated</h1>
+      <p class="note">Your password is updated. Open Sakina and sign in with your new password.</p>
+    </div>
+
+    <div id="reset-problem" hidden>
+      <h1>Set a new password</h1>
+      <p class="note" id="reset-problem-text" role="alert"></p>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="../src/reset-page.js"></script>
+<script>
+  // The anon key is public by design (it ships inside every app build). The
+  // SERVICE-ROLE key must never appear here.
+  (function () {
+    var P = window.SakinaResetPage;
+    if (!P) return;
+    var client = null;
+    try {
+      client = window.supabase.createClient(
+        'https://smhvsqrxqoehqncphjrq.supabase.co',
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtaHZzcXJ4cW9laHFuY3BoanJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1ODI3MDYsImV4cCI6MjA5MTE1ODcwNn0.O3uHbbD4NhTVWJVdQFIg0OIGhfzYHRc9Tz4o2EAh05Y',
+        // Memory only: nothing is written to localStorage or cookies.
+        { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }
+      );
+    } catch (_) {}
+    P.start({
+      document: document,
+      search: window.location.search,
+      client: client,
+      replaceUrl: function () {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
