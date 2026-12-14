@@ -184,14 +184,36 @@ test('an iOS TikTok store tap goes to the plain listing, then the steps if it st
   assert.match(sheet, /Sakina Islamic Wellness/);
 });
 
+const ANDROID_TIKTOK_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/125.0 Mobile Safari/537.36 trill_340104 AppName/musical_ly BytedanceWebview/d8a21c6';
+
 test('Android TikTok with no Play package keeps the plain link', () => {
   setBrowserGlobals();
-  setNavigator({ userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/125.0 Mobile Safari/537.36 trill_340104 AppName/musical_ly BytedanceWebview/d8a21c6' });
+  setNavigator({ userAgent: ANDROID_TIKTOK_UA });
   const R = freshModule();
+  // The package is set by default since Play went live (2026-12-14); this
+  // pins the switched-off state, which is what the test is about.
+  R.CONFIG.android.packageName = null;
   const events = [];
   R.CONFIG.onEvent = (name) => events.push(name);
   const e = fakeEvent();
   R.handleStoreClick(e, STORE);
   assert.equal(e.defaultPrevented, false, 'no escape exists yet, so the tap must navigate');
   assert.deepEqual(events, []);
+});
+
+// Play is live (2026-12-14): with the shipped package, an Android store tap
+// inside TikTok opens the Play Store app on the listing it was given.
+test('Android TikTok with the shipped Play package escapes to the Play Store app', () => {
+  setBrowserGlobals();
+  setNavigator({ userAgent: ANDROID_TIKTOK_UA });
+  const R = freshModule();
+  assert.equal(R.CONFIG.android.packageName, 'com.sakina.app.sakina');
+  const events = [];
+  R.CONFIG.onEvent = (name) => events.push(name);
+  const e = fakeEvent();
+  const play = 'https://play.google.com/store/apps/details?id=com.sakina.app.sakina';
+  R.handleStoreClick(e, play);
+  assert.equal(e.defaultPrevented, true);
+  assert.match(location.href, /^intent:\/\/details\?id=com\.sakina\.app\.sakina#Intent;scheme=market;package=com\.android\.vending;/);
+  assert.deepEqual(events, ['redirect_attempted']);
 });

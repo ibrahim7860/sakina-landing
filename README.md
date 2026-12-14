@@ -51,20 +51,26 @@ says "Tap Open" behind it and waits 12s before showing the manual steps.) The
 `extbrowser` escape is undocumented Meta behaviour and can break in an app
 update, which is why the fallback button on `/get/` is not optional.
 
-## Turning on Android
+## Android is on (since 2026-12-14)
 
-`/get/` sends Android visitors to the homepage waitlist until one line changes:
-`CONFIG.android.packageName` in `src/app-redirect.js`. Set it to
-`'com.sakina.app.sakina'` **the day the Play listing is public**, not before:
-until production access, the listing is "Not Found" to everyone outside the
-closed test.
+Sakina is live on Google Play (`com.sakina.app.sakina`, production release), so
+the one-line switch is on: `CONFIG.android.packageName` in
+`src/app-redirect.js` is `'com.sakina.app.sakina'`. Setting it back to `null`
+turns every Android path below off again.
 
-Once it is set, an Android tap on `/get/?src=ig_dm&r=<media id>` opens the Play
+With it set, an Android tap on `/get/?src=ig_dm&r=<media id>` opens the Play
 Store app on the Sakina listing, with the channel and the reel in the install
 referrer (`utm_source=ig_dm&utm_medium=landing&utm_content=<media id>`). The app
 reads that once on first open and reports it as `install_referrer_read`, so
 Android installs are attributed per reel the way App Store campaign links are
 on iOS. Check it on a real Android phone inside Instagram after flipping.
+
+The homepage uses the same referrer: its Google Play badges and, on Android,
+its "Get the app" button carry `utm_source=<?src= or site>` (and the reel, when
+`?r=` is present), and every Android store tap opens the Play Store app through
+the same market intent. Android visitors see only the Play badge, iPhone
+visitors only the App Store badge, desktop both plus a QR code for
+`/get/?src=site_qr`. The homepage waitlist is gone (2026-12-14).
 
 ## Reading the redirect events
 
@@ -74,6 +80,7 @@ on iOS. Check it on a real Android phone inside Instagram after flipping.
 | `landing_redirect_attempted` | `auto` / `button` | `/get/` fired the escape on arrival, or the visitor tapped the fallback button |
 | `landing_redirect_failed` | `fallback_shown` | The timer ran out and the manual button was painted. **Not** proof of a lost visitor |
 | `landing_redirect_left` | `before_fallback` / `after_fallback` | The page was hidden or unloaded after an escape — the visitor left for the store |
+| `landing_store_cta_tapped` | `app_store` / `google_play` | A homepage store tap. `channel` is the surface: `hero`, `closing` or `header` ("Get the app" on a phone; on desktop it only scrolls and is not counted). `outcome` is the store, since 2026-12-14; older events are all App Store taps with `channel=hero` and no `outcome` |
 
 Every event carries Mixpanel's `mp_country_code`, `$region` and `$city` from
 2026-10-29 on (the sender now passes `ip=1`; Mixpanel drops the IP itself).
@@ -89,42 +96,53 @@ ones carrying a `reel` property.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole landing page — markup, styles, and the inline glue script |
+| `index.html` | The whole landing page — markup, styles, and the inline glue script (Noor redesign, 2026-12-14) |
 | `get/index.html` | Share link target (`/get/`). Escapes Instagram / Threads / Facebook in-app browsers straight to the App Store |
 | `src/app-redirect.js` | The escape system itself. Zero dependencies, UMD |
 | `src/landing-analytics.js` | Mixpanel `/track` calls for landing + redirect events |
-| `src/waitlist.js` | Android waitlist signup, posted to Supabase PostgREST |
+| `src/waitlist.js` | The old Android waitlist signup (Supabase PostgREST). No page loads it since 2026-12-14; kept, with its tests, in case a waitlist is ever needed again |
 | `n/q7rk2m9xw4/index.html` | The founders' reply desk for in-app feedback (unlinked, `noindex`) — see below |
 | `src/feedback-desk.js` | The desk itself: magic-link sign-in, the notes list, one note, reply and status. Zero dependencies, UMD |
 | `tests/` | `node:test` suites over `src/` and the `index.html` glue |
-| `assets/` | Logo, mark, store badges, and the link-preview card |
-| `assets/screens/` | Real 1.3.0 app captures used by the "See it in action" row |
+| `assets/` | Logo, favicons, store badges, and the link-preview card |
+| `assets/v2/` | The homepage's own images and fonts (Noor redesign) — see below |
+| `assets/screens/` | Real 1.3.0 app captures from the old homepage. No page uses them since 2026-12-14 |
 | `tools/og-image.html` | Source for `assets/og-image.png` — see below |
 
-## App screenshots
+## Homepage assets (`assets/v2/`)
 
-`assets/screens/*.webp` are real device captures from the 1.3.0 build, exported
-from `screenshots-app/public/screenshots/` in the app repo (that directory is
-gitignored there, so these committed copies are the only ones under version
-control).
+The homepage design is the approved prototype in the app-icon workspace
+(`noor-v2/refresh/site/`), whose README lists each image's source. Here every
+image is WebP with `width`/`height` set in `index.html` (they reserve the space
+that stops the page jumping as images load); everything below the hero is
+`loading="lazy"`, the hero Noor is eager with `fetchpriority="high"`. WebP needs
+Safari 14+; the app's own floor is iOS 15.
 
-They are the **raw** captures, deliberately — not the finished App Store slides.
-Those have their eyebrow and headline baked into the pixels, which would put a
-second set of marketing copy on a page that already has headings, and would be
-unselectable, unindexable, and untranslatable. Captions here live in HTML.
+| Files | What they are |
+|---|---|
+| `noor-*.webp` | Noor poses, transparent. Lossy q90 with lossless alpha (`-alpha_q 100`), a third the size of lossless. `noor-wave` at its source size (598 wide), the row poses at 320, `noor-asleep` at 440 (2x their CSS width) |
+| `noor-mark.webp` | The F2 app icon at 160px, for the header and footer |
+| `screen-*.webp` | Phone screens, 600 wide, q82. `screen-journey` and `screen-ask` are shipped screens; `screen-story`, `screen-dua` and `screen-after-ameen` are design-board captures of the story-deck sitting and the new Home, so this page must not go live before the build that ships them |
+| `night-wide.webp`, `night-tall.webp` | Closing-section backgrounds (desktop, phone), q78 |
+| `qr-get.svg` | QR for `https://sakina.page/get/?src=site_qr`, made with `segno` (error level M, 1-module border) |
+| `allo.woff2` | Headline font: AlloVariable cut to Latin and pinned to what the page uses (`wght` 600–800, `ROND` at its default 50, `opsz` kept), 493KB → 109KB |
+| `amiri-subset.woff2` | Amiri cut to the glyphs of the one Arabic line in the source card (19KB) |
 
-Resized to 560px wide and converted to WebP, which took the set from 904KB to
-88KB with no visible loss at these dimensions. WebP needs Safari 14+; the app's
-own floor is iOS 15, so anyone who can install Sakina can see them.
-
-To replace one, re-export at 560px wide and convert:
+To replace a screen, export at 600 wide and convert:
 
 ```bash
-python3 -c "from PIL import Image; im=Image.open('in.png').convert('RGB'); im.save('assets/screens/out.webp','WEBP',quality=82,method=6)"
+cwebp -q 82 -m 6 -sharp_yuv in.png -o assets/v2/screen-name.webp
 ```
 
-Keep the `width`/`height` attributes in `index.html` in step with the real pixel
-dimensions — they reserve the space that stops the row jumping as images load.
+If a headline gains characters outside Latin, or the source card's Arabic line
+changes, re-cut the font (`pip install fonttools brotli`):
+
+```bash
+python3 -m fontTools.subset AlloVariable.woff2 --unicodes="U+0020-007E,U+00A0-024F,U+02B0-036F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2605,U+2665" --layout-features='*' --flavor=woff2 --output-file=allo-latin.woff2
+python3 -m fontTools.varLib.instancer allo-latin.woff2 ROND=drop wght=600:800 -o allo.ttf
+python3 -m fontTools.subset allo.ttf --unicodes='*' --layout-features='*' --flavor=woff2 --output-file=assets/v2/allo.woff2
+python3 -m fontTools.subset Amiri-Regular.ttf --text="<the Arabic line>" --unicodes="U+0020,U+00A0" --layout-features='*' --flavor=woff2 --output-file=assets/v2/amiri-subset.woff2
+```
 
 ## Store badges
 
@@ -135,10 +153,11 @@ Google ships its badge inside 41px of transparent clear space. Left in, that
 clear space renders the Play pill smaller than Apple's and floats it above the
 row; the committed copy is the same artwork trimmed to its bounding box, with
 the clear space restored by the row gap and the hero's padding. Neither mark is
-recoloured or redrawn — the Play badge's grey state is a CSS filter.
+recoloured or redrawn.
 
-The Play badge is a `div`, not a link. There is no Android build to point at,
-and a live-looking button would send people nowhere.
+Since 2026-12-14 both badges are live links: Google Play goes to the listing
+with an install referrer (see "Android is on"). Phones see only their own
+store's badge.
 
 ## Regenerating the link-preview image
 
