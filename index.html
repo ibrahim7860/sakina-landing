@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sakina — Islamic Wellness</title>
-  <meta name="description" content="Your daily moment of Islamic reflection. Discover a Name of Allah, receive a personal dua, and deepen your connection — every day." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sakina: Don't give up on your du‘ā</title>
+  <meta name="description" content="Sakina helps you keep asking Allah, one quiet night at a time, with your du‘ās in Arabic and their meaning." />
 
   <!-- Link previews. This page is distributed by being pasted: an Instagram
        bio, a reel caption, an iMessage thread. Without these it unfurls as a
@@ -30,805 +30,402 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Self-hosted, no font CDN. allo.woff2 is AlloVariable cut to Latin and
+       to the weights this page uses (600–800, ROND pinned at its default);
+       amiri-subset.woff2 holds only the glyphs of the one Arabic line in the
+       source card. If that line or a headline gains a new script, re-subset
+       (see README, "Homepage assets"). -->
+  <link rel="preload" href="assets/v2/allo.woff2" as="font" type="font/woff2" crossorigin />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --cream: #FBF7F2;
-      --emerald: #1B6B4A;
-      --emerald-light: #2a8560;
-      --gold: #C8985E;
-      --text: #1A1A1A;
-      --muted: #6B6B6B;
-      --card-bg: #FFFFFF;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* NAV */
-    nav {
-      display: flex;
-      align-items: center;
-      padding: 20px 40px;
-      background: var(--cream);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid rgba(27,107,74,0.08);
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
-
-    .nav-brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-    }
-
-    .nav-brand span {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--emerald);
-      letter-spacing: -0.3px;
-    }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 90px 40px 80px;
-      text-align: center;
-      background: var(--cream);
-    }
-
-    /* Islamic geometric pattern background */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(27,107,74,0.04) 0px, rgba(27,107,74,0.04) 1px, transparent 1px, transparent 20px);
-      pointer-events: none;
-    }
-
-    .hero-icon {
-      width: 100px;
-      height: 100px;
-      border-radius: 24px;
-      margin: 0 auto 28px;
-      display: block;
-      box-shadow: 0 8px 32px rgba(27,107,74,0.18);
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 700;
-      color: var(--emerald);
-      max-width: 680px;
-      margin: 0 auto 20px;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 40px;
-      font-weight: 400;
-    }
-
-    /* Both badges are served from assets/ rather than hotlinked off Apple's
-       and Google's CDNs, so the hero's primary CTA cannot break because a
-       vendor moved a file. Google ships its badge inside 41px of transparent
-       clear space, which would have floated it above Apple's on the same row;
-       the committed copy is that same artwork trimmed to its edges, with the
-       clear space restored by the row gap and the hero's padding. Neither
-       mark is recoloured or redrawn. */
-    .cta-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .store-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .store-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.2s, filter 0.2s;
-    }
-
-    /* Hidden from Android by the script at the foot of the page; `display:
-       flex` above would otherwise outrank the UA stylesheet's [hidden]. */
-    .store-btn[hidden] { display: none; }
-
-    a.store-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
-
-    .store-btn img {
-      height: 52px;
-      width: auto;
-      display: block;
-    }
-
-    /* Not a link, and styled so it never reads as one: the Android build does
-       not exist yet, so a live-looking button would send people nowhere. */
-    .store-btn.is-soon {
-      cursor: default;
-    }
-
-    .store-btn.is-soon img {
-      filter: grayscale(1);
-      opacity: 0.42;
-    }
-
-    .soon-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* Sits under the badges for Android visitors. Deliberately lighter than
-       the badges above it — a hairline and muted copy, not a second hero —
-       so it reads as the fallback it is rather than a rival call to action. */
-    .hero-waitlist {
-      margin-top: 26px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(27,107,74,0.13);
-      width: 100%;
-      max-width: 420px;
-      margin-inline: auto;
-    }
-
-    .hero-waitlist[hidden] { display: none; }
-
-    .hero-waitlist-note {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* SCREENS — real captures, not illustrations */
-    .screens {
-      background: var(--emerald);
-      padding: 76px 40px 84px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .screens::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 24px),
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 24px);
-      pointer-events: none;
-    }
-
-    .screens-head {
-      position: relative;
-      text-align: center;
-      margin-bottom: 52px;
-    }
-
-    .screens-eyebrow {
-      color: rgba(255,255,255,0.72);
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .screens-head h2 {
-      color: #fff;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.25;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .screen-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 44px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .screen { margin: 0; }
-
-    /* The bezel is drawn here rather than baked into the image, so the frame
-       follows the page's palette and the capture underneath stays replaceable. */
-    .phone {
-      border-radius: 30px;
-      overflow: hidden;
-      background: #000;
-      padding: 5px;
-      box-shadow: 0 22px 50px rgba(0,0,0,0.34);
-    }
-
-    .phone img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 25px;
-    }
-
-    .screen figcaption {
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    .screen figcaption b {
-      display: block;
-      color: #fff;
-      font-size: 1.02rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .screen figcaption span {
-      color: rgba(255,255,255,0.78);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    /* Swipe-deck position indicator. Hidden at the 3-up breakpoint, where all
-       three screens are on show and there is nothing to indicate. */
-    .screen-dots {
-      display: none;
-      position: relative;
-      justify-content: center;
-      align-items: center;
-      gap: 4px;
-      margin-top: 20px;
-    }
-
-    .screen-dot {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* The dot is drawn on the pseudo-element so the button itself can stay a
-       comfortable tap target without a 34px blob of colour. */
-    .screen-dot::before {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.36);
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .screen-dot[aria-current="true"]::before {
-      background: #fff;
-      transform: scale(1.3);
-    }
-
-    .screen-dot:focus-visible {
-      outline: 2px solid rgba(255,255,255,0.8);
-      outline-offset: -6px;
-      border-radius: 50%;
-    }
-
-
-    /* FEATURES */
-    .features {
-      padding: 80px 40px;
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .features h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700;
-      color: var(--emerald);
-      margin-bottom: 12px;
-      letter-spacing: -0.3px;
-    }
-
-    .features > p {
-      color: var(--muted);
-      margin-bottom: 52px;
-      font-size: 1rem;
-    }
-
-    /* One column until there is room for all three. auto-fit used to land on
-       two columns at tablet width, which orphaned the third card. */
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    @media (min-width: 900px) {
-      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 30px 28px;
-      text-align: left;
-      box-shadow: 0 2px 16px rgba(27,107,74,0.07);
-      border: 1px solid rgba(27,107,74,0.08);
-      transition: transform 0.2s, box-shadow 0.2s;
-      max-width: 520px;
-      width: 100%;
-      margin-inline: auto;
-    }
-
-    @media (min-width: 900px) {
-      .card { max-width: none; }
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 32px rgba(27,107,74,0.12);
-    }
-
-    /* Was three emoji, which rendered differently on every platform and read
-       as a prototype against a brand brief that asks for a typeset mushaf. */
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(27,107,74,0.07);
-      color: var(--emerald);
-    }
-
-    .card-icon svg { width: 22px; height: 22px; display: block; }
-
-    .card h3 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--emerald);
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    /* ANDROID BANNER */
-    .android-banner {
-      background: #EDF5F0;
-      border-top: 1px solid rgba(27,107,74,0.12);
-      border-bottom: 1px solid rgba(27,107,74,0.12);
-      padding: 56px 40px;
-      text-align: center;
-    }
-
-    .android-banner h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--emerald);
-      margin-bottom: 10px;
-    }
-
-    .android-banner p {
-      color: var(--muted);
-      margin-bottom: 28px;
-      font-size: 1rem;
-    }
-
-    .notify-form {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* `display: flex` above outranks the UA stylesheet's `[hidden]` rule, so
-       without this the form stays on screen after a successful signup. */
-    .notify-form[hidden] {
-      display: none;
-    }
-
-    .notify-form input {
-      padding: 13px 18px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(27,107,74,0.2);
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.95rem;
-      background: white;
-      color: var(--text);
-      width: 280px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .notify-form input:focus {
-      border-color: var(--emerald);
-    }
-
-    .notify-form input::placeholder {
-      color: #aaa;
-    }
-
-    .notify-btn {
-      padding: 13px 24px;
-      background: var(--emerald);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .notify-btn:hover {
-      background: var(--emerald-light);
-      transform: translateY(-1px);
-    }
-
-    .notify-btn[disabled] {
-      opacity: 0.6;
-      cursor: default;
-      transform: none;
-    }
-
-    .notify-status {
-      margin-top: 16px;
-      font-size: 0.95rem;
-      min-height: 1.4em;
-    }
-
-    .notify-status.is-ok { color: var(--emerald); font-weight: 600; }
-    .notify-status.is-bad { color: #b3261e; }
-
-    /* FOOTER */
-    footer {
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      background: var(--cream);
-    }
-
-    footer img {
-      height: 28px;
-      opacity: 0.6;
-    }
-
-    footer p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 6px 18px;
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      /* 44px tap target without moving the text off its baseline. */
-      padding: 11px 4px;
-    }
-
-    footer a:hover {
-      color: var(--emerald);
-    }
-
-    /* Visible to screen readers only — labels the email field, which was
-       relying on its placeholder alone. */
-    .sr-only {
-      position: absolute;
-      width: 1px; height: 1px;
-      padding: 0; margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* RESPONSIVE */
-
-    /* Below the 3-up breakpoint the phones become a one-at-a-time swipe deck.
-       Stacking them was never an option: three full-height phones cost about a
-       screen and a half of vertical scroll, which is the dead zone the old
-       illustration block created.
-
-       An earlier pass sized each slide `62%, max 260px`. On a 543px-wide phone
-       that put slide two at x=306 running to x=566 — past the edge — so it
-       showed as a sliver with its caption sheared mid-word. Each slide is now
-       exactly one track wide, so a screenshot is either wholly on screen or
-       not on screen at all, at every width. */
-    @media (max-width: 899px) {
-      .screen-grid {
-        display: flex;
-        gap: 0;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        margin-inline: -40px;
-        padding: 4px 0 0;
-      }
-
-      .screen-grid::-webkit-scrollbar { display: none; }
-
-      .screen {
-        flex: 0 0 100%;
-        scroll-snap-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding-inline: 40px;
-      }
-
-      .phone { width: 100%; max-width: 248px; }
-
-      .screen figcaption { max-width: 340px; }
-
-      /* With no neighbour peeking in, these are the only thing saying there
-         are two more screens to the right. */
-      .screen-dots { display: flex; }
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 16px 20px; }
-      .hero { padding: 60px 24px 60px; }
-      /* Both badges on one row need ~320px at 52px tall; 44px keeps them
-         side by side down to a 320px-wide phone instead of wrapping. */
-      .store-btn img { height: 44px; }
-      .store-row { gap: 10px; }
-      .screens { padding: 56px 24px 62px; }
-      .screens-head { margin-bottom: 34px; }
-      /* Negative margin has to match the section's padding at each breakpoint,
-         or the track stops being exactly one viewport wide and the snap drifts. */
-      .screen-grid { margin-inline: -24px; }
-      .screen { padding-inline: 24px; }
-      .features { padding: 60px 24px; }
-      .android-banner { padding: 48px 24px; }
-      footer { padding: 32px 24px; }
-      .notify-form input { width: 100%; }
-      .notify-form { flex-direction: column; align-items: stretch; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-      html { scroll-behavior: auto; }
-    }
+@font-face{font-family:Allo;src:url(assets/v2/allo.woff2) format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:AmiriX;src:url(assets/v2/amiri-subset.woff2) format("woff2");font-display:swap}
+:root{
+  --cream:#FBF6EC; --paper:#FFFDF8; --sand:#F3E9D7; --line:#E9DDC7;
+  --ink:#2B2230; --ink2:#5E5560; --navy:#10304F;
+  --orange:#E8742A; --sky-top:#3C96DC; --sky-bot:#96CEF2;
+  --night:#1A214D;
+  --head:Allo,system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-0.01em;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+
+/* ---------- header ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 1px 0 rgba(16,48,79,.12)}
+.brand span{font-family:var(--head);font-weight:800;font-size:26px;color:#fff;letter-spacing:-0.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 22px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.btn-light{background:#fff;color:var(--navy);box-shadow:0 2px 0 rgba(16,48,79,.18)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);padding:150px 0 0}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:24px;min-height:620px}
+.hero-copy{padding-bottom:170px;position:relative;z-index:2}
+.hero h1{font-weight:800;font-size:62px;line-height:1.03;color:#fff;text-wrap:initial}
+.hero h1 .l1,.hero h1 .soft{display:block;text-wrap:balance}
+.hero h1 .soft{color:var(--navy)}
+.hero p{font-size:20px;line-height:1.5;color:#0E2C4A;max-width:470px;margin:22px 0 30px}
+.badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.badges a{display:block}
+.badges img{height:54px;width:auto}
+.hero-noor{position:relative;z-index:2;display:flex;justify-content:center;align-self:end;margin-bottom:58px}
+.hero-noor img{width:410px;height:auto;transform-origin:50% 96%;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.992,1.012)}}
+@media (prefers-reduced-motion:reduce){.hero-noor img{animation:none}}
+.cloud{position:absolute;z-index:1}
+.c1{left:47%;top:128px;width:130px}
+.c2{right:6%;top:170px;width:104px}
+.c3{right:3%;top:520px;width:78px}
+.horizon{position:absolute;left:0;right:0;bottom:-1px;z-index:1;width:100%;height:150px}
+
+/* ---------- proof strip ---------- */
+.proof{padding:6px 0 18px}
+.proof .wrap{display:flex;justify-content:center;align-items:center;gap:18px}
+.laurel{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.laurel svg{width:34px;height:64px;color:#C9973A}
+.laurel .num{font-family:var(--head);font-weight:800;font-size:34px;line-height:1}
+.laurel .stars{color:#E6A417;font-size:17px;letter-spacing:2px;line-height:1.2}
+.laurel .lbl{font-size:14px;color:var(--ink2);line-height:1.2}
+.laurel .mid{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+
+/* ---------- sections ---------- */
+section.block{padding:110px 0}
+.kicker{display:none}
+.sec-h{font-weight:800;font-size:50px;line-height:1.06;text-align:center;max-width:820px;margin:0 auto}
+.sec-p{font-size:19px;color:var(--ink2);text-align:center;max-width:560px;margin:18px auto 0}
+
+.phone{position:relative;width:300px;border-radius:50px;background:#17151A;padding:9px;box-shadow:0 30px 60px -28px rgba(60,40,20,.45),0 0 0 1px rgba(0,0,0,.05)}
+.phone img{width:100%;border-radius:41px;aspect-ratio:390/812;object-fit:cover;object-position:top}
+.phone.ask img{object-position:center 30%}
+
+.rows{margin-top:70px;display:flex;flex-direction:column;gap:56px}
+.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;background:var(--paper);border:1px solid var(--line);border-radius:40px;padding:56px 72px;overflow:hidden}
+.row .visual{position:relative;display:flex;justify-content:flex-start;min-height:620px;align-items:center}
+.row.flip .visual{justify-content:flex-end}
+.row .visual .noor{position:absolute;bottom:-14px;width:160px;z-index:3}
+.row .visual .noor.right{left:262px}
+.row .visual .noor.left{right:262px}
+.row.flip .visual{order:2}
+.row h3{font-weight:800;font-size:40px;line-height:1.08}
+.row p{font-size:19px;color:var(--ink2);margin:16px 0 0;max-width:420px}
+.step{display:inline-block;font-family:var(--head);font-weight:700;font-size:15px;color:var(--orange);margin-bottom:14px}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.split .sec-h,.split .sec-p{text-align:left;margin-left:0}
+.source-card{margin-top:34px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px 28px;max-width:470px}
+.source-card .ar{font-family:AmiriX,serif;font-size:27px;line-height:1.8;direction:rtl;text-align:right;color:var(--ink)}
+.source-card .en{font-size:16px;color:var(--ink2);margin-top:8px;font-style:italic}
+.source-card .ref{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.source-card .ref b{font-weight:600}
+.split .visual{display:flex;justify-content:center;position:relative}
+
+.ask-wrap{background:var(--sand);border-radius:48px;padding:90px 72px;overflow:hidden}
+.ask-wrap .visual .noor{position:absolute;bottom:-12px;left:calc(50% - 300px);width:160px;z-index:3}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:30px 30px 26px;display:flex;flex-direction:column}
+.review .stars{color:#E6A417;letter-spacing:2px;font-size:17px}
+.review q{display:block;font-family:var(--head);font-weight:600;font-size:21px;line-height:1.35;margin:14px 0 22px;quotes:"“" "”"}
+.review .who{margin-top:auto;font-size:14px;color:var(--ink2)}
+.review .who b{color:var(--ink);font-weight:600}
+
+/* ---------- closing ---------- */
+.closing{position:relative;background:var(--night) url(assets/v2/night-wide.webp) center bottom/cover no-repeat;color:#fff;overflow:hidden;margin-top:40px;min-height:900px}
+.closing .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:96px}
+.closing .moon{position:absolute;right:9%;top:72px;width:60px}
+.closing h2{font-weight:800;font-size:58px;line-height:1.04}
+.closing p{font-size:19px;color:#DCDDF3;margin:14px 0 28px}
+.closing .get-row{display:flex;gap:22px;align-items:center}
+.qr-block{display:flex;align-items:center;gap:12px;text-align:left}
+.qr{width:96px;height:96px;border-radius:16px;background:#fff;padding:8px;flex:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.qr img{width:100%;height:100%}
+.qr-cap{font-size:13px;color:#C9CAE6;max-width:90px;line-height:1.3}
+.closing-noor{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);margin:0}
+.closing-noor img{width:220px}
+
+footer{background:var(--cream);padding:40px 0 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer .brand span{color:var(--ink);font-size:20px}
+footer .brand img{width:32px;height:32px;border-radius:9px}
+footer nav{display:flex;gap:26px;font-size:15px}
+footer nav a{text-decoration:none;color:var(--ink2)}
+footer small{color:var(--ink2);font-size:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .wrap{padding:0 22px}
+  .top .wrap{height:68px}
+  .brand img{width:38px;height:38px;border-radius:10px}
+  .brand span{font-size:23px}
+  .btn{height:40px;padding:0 18px;font-size:15px}
+  .hero{padding:96px 0 0}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0;text-align:center}
+  .hero-copy{padding-bottom:0}
+  .hero h1{font-size:38px;line-height:1.06}
+  .hero p{font-size:17px;margin:16px auto 22px;max-width:340px}
+  .badges{justify-content:center}
+  .badges img{height:46px}
+  .hero-noor{margin:18px 0 44px}
+  .hero-noor img{width:230px}
+  .horizon{height:90px}
+  .proof{padding:0 0 6px}
+  .laurel .num{font-size:30px}
+  section.block{padding:72px 0}
+  .sec-h{font-size:34px}
+  .sec-p{font-size:17px}
+  .rows{margin-top:44px;gap:28px}
+  .row{grid-template-columns:1fr;padding:34px 22px 0;gap:30px;border-radius:30px;text-align:center}
+  .row.flip .visual{order:0}
+  .row .copy{order:-1}
+  .row h3{font-size:29px}
+  .row p{font-size:17px;margin:12px auto 0}
+  .row .visual{min-height:0;align-items:flex-end}
+  .row .visual{justify-content:flex-start;padding-left:4px}
+  .row.flip .visual{justify-content:flex-end;padding-right:4px;padding-left:0}
+  .row .visual .noor{width:96px;bottom:8px}
+  .row .visual .noor.right{left:auto;right:-6px}
+  .row .visual .noor.left{right:auto;left:-6px}
+  .phone{width:236px;border-radius:40px;padding:7px}
+  .row .phone,.ask-wrap .phone{margin-bottom:-90px}
+  .row .phone{width:206px;border-radius:36px;padding:7px}
+  .row .phone img{border-radius:29px}
+  .row{padding-bottom:0}
+  .row .visual{height:380px;overflow:visible}
+  .phone img{border-radius:33px}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split .sec-h,.split .sec-p{text-align:center;margin-left:auto}
+  .source-card{margin:28px auto 0}
+  .source-card .ar{font-size:23px}
+  .ask-wrap{padding:56px 22px 0;border-radius:32px}
+  .ask-wrap .split .visual{height:400px;align-items:flex-start;order:2;justify-content:flex-start;padding-left:4px}
+  .ask-wrap .phone{width:206px;border-radius:36px}
+  .ask-wrap .phone img{border-radius:29px}
+  .ask-wrap .visual .noor{width:96px;left:auto;right:-6px;bottom:8px}
+  .reviews{grid-template-columns:1fr;gap:14px;margin-top:36px}
+  .review{padding:24px}
+  .review q{font-size:19px}
+  .closing{background-image:url(assets/v2/night-tall.webp);background-position:center bottom;min-height:780px}
+  .closing .wrap{padding-top:70px}
+  .closing .moon{right:26px;top:28px;width:40px}
+  .closing h2{font-size:40px}
+  .closing p{margin:12px auto 22px;font-size:17px}
+  .qr-block{display:none}
+  .closing-noor{bottom:34px}
+  .closing-noor img{width:170px}
+  .c1{left:4%;top:auto;bottom:250px;width:84px}
+  .c2{right:5%;top:auto;bottom:340px;width:70px}
+  .c3{display:none}
+  footer .wrap{flex-direction:column;text-align:center}
+}
+/* Hidden per platform by the script at the foot of the page; `.badges a`
+   (display:block) would otherwise outrank the UA stylesheet's [hidden]. */
+.store-btn[hidden] { display: none; }
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a class="nav-brand" href="./">
-      <img src="assets/logo.png" alt="" />
-      <span>Sakina</span>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Sakina home">
+      <img src="assets/v2/noor-mark.webp" width="52" height="52" alt="Sakina">
     </a>
-  </nav>
+    <!-- Desktop: scrolls to the closing section (badges + QR). On a phone the
+         script below points it straight at that phone's store. -->
+    <a class="btn btn-light" id="get-app" href="#get" data-cta="header">Get the app</a>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero">
-    <img class="hero-icon" src="assets/logo.png" alt="Sakina app icon" />
-    <h1>Your daily moment of Islamic reflection</h1>
-    <p>Discover a Name of Allah, receive a personal dua, and deepen your connection — every day.</p>
-    <div class="cta-group">
-      <div class="store-row">
-        <a class="store-btn appstore-btn" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener">
-          <img src="assets/app-store-badge.svg" alt="Download Sakina on the App Store" />
-        </a>
-        <div class="store-btn is-soon">
-          <img src="assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" />
-          <span class="soon-tag">Coming soon</span>
-        </div>
-      </div>
+<main id="top">
 
-      <!-- Shown to Android visitors only, by the script at the foot of this
-           file. They are the one group the hero currently offers nothing to:
-           the App Store button does not apply to them and the Play badge is
-           deliberately dead, so without this their only move is to leave.
-           It stays hidden for iPhone visitors on purpose — they CAN install,
-           and an email field beside the install button competes with the only
-           action on this page that earns anything. Hidden by default, so a
-           blocked script or a missing app-redirect.js falls back to everyone
-           using the section further down rather than nobody seeing a form. -->
-      <div class="hero-waitlist" id="hero-waitlist" hidden>
-        <p class="hero-waitlist-note">On Android? Join the waitlist</p>
-        <form class="notify-form" data-channel="hero" onsubmit="handleNotify(event)">
-          <label class="sr-only" for="hero-notify-email">Your email address</label>
-          <input id="hero-notify-email" name="email" type="email" placeholder="your@email.com"
-                 autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
-          <button type="submit" class="notify-btn">Notify Me</button>
-        </form>
-        <p class="notify-status" role="status" aria-live="polite" hidden></p>
+<!-- HERO -->
+<section class="hero">
+  <svg class="cloud c1" viewBox="0 0 150 60" aria-hidden="true"><path d="M18 58h116c9 0 16-7 16-16s-7-16-16-16c-2-14-14-24-28-24-11 0-21 7-25 17-4-3-9-5-14-5-12 0-22 9-23 21C4 36 0 42 0 48c0 6 8 10 18 10z" fill="#fff"/><path d="M18 58h116c9 0 16-7 16-16 0 0-6 7-17 7H22C10 49 1 46 0 48c0 6 8 10 18 10z" fill="#DDEFFB"/></svg>
+  <svg class="cloud c2" viewBox="0 0 150 60" aria-hidden="true"><path d="M18 58h116c9 0 16-7 16-16s-7-16-16-16c-2-14-14-24-28-24-11 0-21 7-25 17-4-3-9-5-14-5-12 0-22 9-23 21C4 36 0 42 0 48c0 6 8 10 18 10z" fill="#fff"/><path d="M18 58h116c9 0 16-7 16-16 0 0-6 7-17 7H22C10 49 1 46 0 48c0 6 8 10 18 10z" fill="#DDEFFB"/></svg>
+  <svg class="cloud c3" viewBox="0 0 150 60" aria-hidden="true"><path d="M18 58h116c9 0 16-7 16-16s-7-16-16-16c-2-14-14-24-28-24-11 0-21 7-25 17-4-3-9-5-14-5-12 0-22 9-23 21C4 36 0 42 0 48c0 6 8 10 18 10z" fill="#fff"/><path d="M18 58h116c9 0 16-7 16-16 0 0-6 7-17 7H22C10 49 1 46 0 48c0 6 8 10 18 10z" fill="#DDEFFB"/></svg>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span class="l1">Don't give up on your du‘ā.</span><span class="soft">Allah hears every word.</span></h1>
+      <p>Sakina keeps you asking Allah, one quiet night at a time, with your du‘ās in Arabic and their meaning.</p>
+      <div class="badges">
+        <a class="store-btn appstore-btn" data-cta="hero" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener"><img src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
+        <a class="store-btn playstore-btn" data-cta="hero" href="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" data-store-url="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" target="_blank" rel="noopener"><img src="assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
       </div>
     </div>
-  </section>
-
-  <!-- APP SCREENS -->
-  <!-- These are real captures from the 1.3.0 build. The section used to hold
-       two decorative onboarding illustrations under alt text that claimed they
-       were app screenshots, so "See it in action" promised a product tour and
-       delivered abstract art. Captions live in HTML rather than baked into the
-       images so they stay selectable, translatable, and responsive. -->
-  <section class="screens">
-    <div class="screens-head">
-      <div class="screens-eyebrow">See it in action</div>
-      <h2>You bring the feeling. Sakina brings the Name.</h2>
+    <div class="hero-noor">
+      <img src="assets/v2/noor-wave.webp" width="598" height="847" fetchpriority="high" alt="Noor, Sakina's lantern, waving hello">
     </div>
-    <div class="screen-grid">
-      <figure class="screen">
-        <div class="phone">
-          <img src="assets/screens/ask.webp" width="560" height="1216" loading="lazy" decoding="async"
-               alt="The Sakina app asking &ldquo;What&rsquo;s on your heart today?&rdquo; above a list of feelings to choose from." />
+  </div>
+  <svg class="horizon" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C240 40 520 22 760 34c260 13 480 44 680 30V150H0z" fill="#FBF6EC"/></svg>
+</section>
+
+<!-- PROOF STRIP. 4.9 = the App Store written-review average (4.95 from 21 on
+     2026-12-14), rounded DOWN. Never round up; re-check before changing. -->
+<div class="proof">
+  <div class="wrap">
+    <div class="laurel" aria-label="Rated 4.9 out of 5 on the App Store">
+      <svg viewBox="0 0 34 64" aria-hidden="true"><g fill="currentColor"><path d="M24 62C10 52 6 34 12 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="8" cy="50" rx="7" ry="3.2" transform="rotate(-35 8 50)"/><ellipse cx="5" cy="38" rx="7" ry="3.2" transform="rotate(-60 5 38)"/><ellipse cx="6" cy="26" rx="6.5" ry="3" transform="rotate(-80 6 26)"/><ellipse cx="10" cy="15" rx="6" ry="2.8" transform="rotate(-100 10 15)"/><ellipse cx="17" cy="51" rx="6" ry="2.8" transform="rotate(30 17 51)"/><ellipse cx="14" cy="38" rx="5.5" ry="2.6" transform="rotate(10 14 38)"/><ellipse cx="15" cy="26" rx="5" ry="2.4" transform="rotate(-10 15 26)"/></g></svg>
+      <div class="mid">
+        <div class="num">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="lbl">on the App Store</div>
+      </div>
+      <svg viewBox="0 0 34 64" aria-hidden="true" style="transform:scaleX(-1)"><g fill="currentColor"><path d="M24 62C10 52 6 34 12 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="8" cy="50" rx="7" ry="3.2" transform="rotate(-35 8 50)"/><ellipse cx="5" cy="38" rx="7" ry="3.2" transform="rotate(-60 5 38)"/><ellipse cx="6" cy="26" rx="6.5" ry="3" transform="rotate(-80 6 26)"/><ellipse cx="10" cy="15" rx="6" ry="2.8" transform="rotate(-100 10 15)"/><ellipse cx="17" cy="51" rx="6" ry="2.8" transform="rotate(30 17 51)"/><ellipse cx="14" cy="38" rx="5.5" ry="2.6" transform="rotate(10 14 38)"/><ellipse cx="15" cy="26" rx="5" ry="2.4" transform="rotate(-10 15 26)"/></g></svg>
+    </div>
+  </div>
+</div>
+
+<!-- HOW A NIGHT WORKS -->
+<section class="block" id="how">
+  <div class="wrap">
+    <h2 class="sec-h">A few quiet minutes with Allah, every night.</h2>
+    <div class="rows">
+      <div class="row">
+        <div class="visual">
+          <div class="phone"><img src="assets/v2/screen-journey.webp" width="600" height="1218" loading="lazy" decoding="async" alt="A du‘ā for Mum's surgery, with its journey so far"></div>
+          <img class="noor right" src="assets/v2/noor-idle.webp" width="320" height="437" loading="lazy" decoding="async" alt="">
         </div>
-        <figcaption>
-          <b>Say what you&rsquo;re carrying</b>
-          <span>Type it, choose a feeling, or tap &ldquo;Not right now.&rdquo;</span>
-        </figcaption>
+        <div class="copy">
+          <h3>Tell Sakina what you're carrying.</h3>
+          <p>Write it in your own words. Sakina turns it into a du‘ā, with the Name of Allah that fits it.</p>
+        </div>
+      </div>
+      <div class="row flip">
+        <div class="visual">
+          <div class="phone"><img src="assets/v2/screen-story.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Tonight's story: walking with Mūsā"></div>
+          <img class="noor left" src="assets/v2/noor-reciting.webp" width="320" height="504" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="copy">
+          <h3>Each night, ask Allah again.</h3>
+          <p>A short story of someone who kept asking, then your du‘ās in Arabic, with their meaning.</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="visual">
+          <div class="phone"><img src="assets/v2/screen-after-ameen.webp" width="600" height="1249" loading="lazy" decoding="async" alt="After Ameen: Your du‘ās are with Allah"></div>
+          <img class="noor right" src="assets/v2/noor-kindled.webp" width="320" height="426" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="copy">
+          <h3>After Ameen, your du‘ās are with Allah.</h3>
+          <p>Put the phone down and rest. Your du‘ās are kept, and waiting for you again tomorrow night.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCED, NOT INVENTED -->
+<section class="block" style="padding-top:30px">
+  <div class="wrap split">
+    <div>
+      <h2 class="sec-h">Every du‘ā comes from the Qur'an and the Sunnah.</h2>
+      <p class="sec-p">Nothing is made up. Each verse and du‘ā carries its source, so you can check it yourself.</p>
+      <div class="source-card">
+        <div class="ar" lang="ar">رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍۢ فَقِيرٌۭ</div>
+        <div class="en">“My Lord, indeed I am, for whatever good You would send down to me, in need.”</div>
+        <div class="ref"><b style="color:var(--ink)">Source:</b> Qur'an 28:24, the du‘ā of Mūsā at the well of Madyan</div>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="phone"><img src="assets/v2/screen-dua.webp" width="600" height="1298" loading="lazy" decoding="async" alt="Mūsā's du‘ā in Arabic during a night's sitting"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ASK OTHERS -->
+<section class="block" style="padding-top:20px">
+  <div class="wrap">
+    <div class="ask-wrap">
+      <div class="split">
+        <div class="visual">
+          <div class="phone ask"><img src="assets/v2/screen-ask.webp" width="600" height="1305" loading="lazy" decoding="async" alt="Ask for du‘ā: share a link so others say Ameen"></div>
+          <img class="noor" src="assets/v2/noor-happy.webp" width="320" height="444" loading="lazy" decoding="async" alt="">
+        </div>
+        <div>
+          <h2 class="sec-h">Ask the people you love to say Ameen with you.</h2>
+          <p class="sec-p">Send one link. They don't need the app: they read your du‘ā and say Ameen, and you see who did.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS (real App Store reviews, quoted word for word, trimmed at sentence boundaries) -->
+<section class="block" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="sec-h">Kind words from the App Store.</h2>
+    <div class="reviews">
+      <figure class="review" style="margin:0">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <q>This app found me when I was literally unable to breathe due to anxiety. I'm so so so grateful to its creators.</q>
+        <figcaption class="who"><b>The Scent Writer</b> · App Store</figcaption>
       </figure>
-      <figure class="screen">
-        <!-- verse-dua, not story-verse. The story beats are paraphrase, and
-             docs/marketing/app-store/README.md rules them out of any slide
-             captioned as scripture — a retelling shown as Qur'an is exactly
-             the misrepresentation that rule exists to prevent. -->
-        <div class="phone">
-          <img src="assets/screens/answer.webp" width="560" height="1216" loading="lazy" decoding="async"
-               alt="A Qur'an verse in the app, shown in Arabic with an English translation and the citation Al-Imran 3:173." />
-        </div>
-        <figcaption>
-          <b>Be met with scripture</b>
-          <span>A verse for the moment &mdash; Arabic, translation, and where it&rsquo;s from.</span>
-        </figcaption>
+      <figure class="review" style="margin:0">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <q>It helps you learn about the importance of your situation and the names/attributes of Allah SWT, the One you call upon in your current situation.</q>
+        <figcaption class="who"><b>MomofrmGaza</b> · App Store</figcaption>
       </figure>
-      <figure class="screen">
-        <div class="phone">
-          <img src="assets/screens/journal.webp" width="560" height="1216" loading="lazy" decoding="async"
-               alt="The Sakina journal listing saved reflections and personal duas, each tagged with a Name of Allah." />
-        </div>
-        <figcaption>
-          <b>Keep what you&rsquo;re given</b>
-          <span>Every reflection and dua stays in your journal.</span>
-        </figcaption>
+      <figure class="review" style="margin:0">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <q>Something about it feels.. like home. Like a path to home.</q>
+        <figcaption class="who"><b>Aasiya ♡</b> · App Store</figcaption>
       </figure>
     </div>
-    <div class="screen-dots">
-      <button type="button" class="screen-dot" aria-current="true" aria-label="Show screen 1 of 3"></button>
-      <button type="button" class="screen-dot" aria-current="false" aria-label="Show screen 2 of 3"></button>
-      <button type="button" class="screen-dot" aria-current="false" aria-label="Show screen 3 of 3"></button>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FEATURES -->
-  <section class="features">
-    <h2>Everything you need to stay connected</h2>
-    <p>Simple, beautiful, and built with intention.</p>
-    <div class="cards">
-      <div class="card">
-        <!-- Khatam: the eight-point star from the app's own geometric motif. -->
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="4.7" y="4.7" width="14.6" height="14.6" rx="2" />
-            <rect x="4.7" y="4.7" width="14.6" height="14.6" rx="2" transform="rotate(45 12 12)" />
-          </svg>
+<!-- CLOSING CTA -->
+<section class="closing" id="get">
+  <svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><path d="M44 6A28 28 0 1 0 58 50 24 24 0 1 1 44 6z" fill="#FBEFC8"/></svg>
+  <div class="wrap">
+    <div class="closing-copy">
+      <h2>Allah hears every word.<br>Start tonight.</h2>
+      <p>Free to download on iPhone and Android.</p>
+      <div class="get-row">
+        <div class="badges">
+          <a class="store-btn appstore-btn" data-cta="closing" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener"><img src="assets/app-store-badge.svg" width="120" height="40" loading="lazy" alt="Download on the App Store"></a>
+          <a class="store-btn playstore-btn" data-cta="closing" href="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" data-store-url="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" target="_blank" rel="noopener"><img src="assets/google-play-badge.png" width="564" height="168" loading="lazy" alt="Get it on Google Play"></a>
         </div>
-        <h3>Daily Names of Allah</h3>
-        <p>Each day reveals a new Name and its meaning, drawn from the 99 Beautiful Names of Allah.</p>
-      </div>
-      <div class="card">
-        <!-- Cupped hands under a spark. An earlier pass drew the bowl with two
-             angled ticks above it, which read as eyes over a smile — a face,
-             not a supplication. The thumbs and the centred spark break it. -->
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4.9 12.4c0 4.2 3.2 7.1 7.1 7.1s7.1-2.9 7.1-7.1" />
-            <path d="M4.9 12.4V9.9M19.1 12.4V9.9" />
-            <path d="M12 3.2l.85 1.95 1.95.85-1.95.85L12 8.8l-.85-1.95-1.95-.85 1.95-.85z" />
-          </svg>
+        <!-- Desktop only (hidden under 980px). Encodes https://sakina.page/get/?src=site_qr,
+             so a scan goes through /get/ (right store per phone) and is counted
+             as its own channel. Regenerate with segno if the URL changes. -->
+        <div class="qr-block">
+          <div class="qr"><img src="assets/v2/qr-get.svg" width="80" height="80" loading="lazy" alt="QR code: scan to get Sakina on your phone"></div>
+          <div class="qr-cap">Or scan with your phone camera</div>
         </div>
-        <h3>Personal Duas</h3>
-        <p>Receive a dua tailored to your heart's state — in Arabic with translation and transliteration.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M20.2 14.8A8.4 8.4 0 1 1 9.6 4.1a6.9 6.9 0 0 0 10.6 10.7z" />
-          </svg>
-        </div>
-        <h3>Gentle Reflection</h3>
-        <p>A short, guided muhasabah to help you check in with yourself and your Creator every day.</p>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="closing-noor"><img src="assets/v2/noor-asleep.webp" width="440" height="606" loading="lazy" decoding="async" alt="Noor asleep under the night sky"></div>
+</section>
 
-  <!-- ANDROID BANNER -->
-  <section class="android-banner">
-    <h2>Android is on its way</h2>
-    <p>Want to know when it's ready? Leave your email and we'll let you know.</p>
-    <form class="notify-form" data-channel="android_note" onsubmit="handleNotify(event)">
-      <label class="sr-only" for="notify-email">Your email address</label>
-      <!-- autocomplete + inputmode are what give iOS the autofill bar and the
-           @-key keyboard. Nearly all of this page's traffic is mobile, and this
-           is its only conversion action. -->
-      <input id="notify-email" name="email" type="email" placeholder="your@email.com"
-             autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
-      <button type="submit" class="notify-btn">Notify Me</button>
-    </form>
-    <p class="notify-status" role="status" aria-live="polite" hidden></p>
-  </section>
+</main>
 
-  <!-- FOOTER -->
-  <footer>
-    <img src="assets/sakina_mark.png" alt="" />
-    <p>© 2026 Sakina. Made with intention.</p>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/v2/noor-mark.webp" width="32" height="32" loading="lazy" alt=""><span>Sakina</span></a>
     <!-- Terms has to be reachable from anywhere the app is marketed; Apple
-         requires the EULA be available, and both pages were already live. -->
-    <nav class="footer-links" aria-label="Legal and support">
-      <a href="https://ibrahim7860.github.io/sakina-legal/privacy.html">Privacy Policy</a>
-      <a href="https://ibrahim7860.github.io/sakina-legal/terms.html">Terms of Use</a>
+         requires the EULA be available. -->
+    <nav aria-label="Legal and support">
+      <a href="https://ibrahim7860.github.io/sakina-legal/privacy.html">Privacy</a>
+      <a href="https://ibrahim7860.github.io/sakina-legal/terms.html">Terms</a>
       <a href="https://ibrahim7860.github.io/sakina-legal/support.html">Support</a>
     </nav>
-  </footer>
+    <small>© 2026 Sakina</small>
+  </div>
+</footer>
 
   <script src="src/landing-analytics.js"></script>
   <script src="src/campaign-link.js"></script>
   <script src="src/app-redirect.js"></script>
-  <script src="src/waitlist.js"></script>
   <script>
     // ── Landing telemetry ────────────────────────────────────────────────
     // The Mixpanel PROJECT token is write-only and public by design — it is
@@ -840,7 +437,7 @@
     // API SECRET or a service-role key anywhere near it.)
     //
     // Everything below is wrapped so a blocker, an old browser, or a failed
-    // script load can never stand between a visitor and the App Store.
+    // script load can never stand between a visitor and the store.
     (function () {
       var A = window.SakinaLandingAnalytics;
       if (!A) return;
@@ -865,9 +462,8 @@
       }
 
       // channel comes from ?src=, which /get/ forwards when it hands a visitor
-      // here — desktop, and Android until there is an Android build. Without
-      // reading it, every one of those arrivals is anonymous, and they are the
-      // ones most likely to join the waitlist rather than install.
+      // here (desktop). Without reading it, every one of those arrivals is
+      // anonymous.
       function channel() {
         try {
           return new URLSearchParams(location.search).get('src') || 'none';
@@ -887,7 +483,7 @@
         return R ? R.inAppBrowserName() : 'none';
       }
 
-      // `page` because /get/ forwards Android and desktop here, so one bio tap
+      // `page` because /get/ forwards desktop visitors here, so one bio tap
       // logs landing_viewed on both pages. in_app_browser because without it
       // ~40% of all views read as "undefined" and the Instagram share of
       // traffic could only be guessed.
@@ -899,14 +495,25 @@
         page: 'home'
       });
 
-      var storeLinks = document.querySelectorAll('a.appstore-btn');
-      for (var i = 0; i < storeLinks.length; i++) {
-        storeLinks[i].addEventListener('click', function () {
-          // Fired on every Store tap, in-app browser or not — this is the
-          // conversion denominator, so it must not depend on the escape path.
+      // Fired on every store tap, in-app browser or not — this is the
+      // conversion denominator, so it must not depend on the escape path.
+      // channel = which surface (hero, closing, header); outcome = which store
+      // the tap went to. Until 2026-12-14 only the App Store badge existed, so
+      // older events have channel 'hero' and no outcome. The header button on
+      // desktop only scrolls to #get, which is not a store tap and is not
+      // counted. The href is read at tap time because the script below
+      // rewrites the header and Play links after load.
+      var ctas = document.querySelectorAll('a[data-cta]');
+      for (var i = 0; i < ctas.length; i++) {
+        ctas[i].addEventListener('click', function () {
+          var href = this.getAttribute('href') || '';
+          var store = href.indexOf('apps.apple.com') > -1 ? 'app_store'
+            : href.indexOf('play.google.com') > -1 ? 'google_play' : null;
+          if (!store) return;
           A.track(A.EVENTS.storeCta, {
             platform: platform(),
-            channel: 'hero',
+            channel: this.getAttribute('data-cta'),
+            outcome: store,
             in_app_browser: inAppBrowser()
           });
         });
@@ -923,8 +530,8 @@
     // when they are NOT on iOS. So forward them to the page that escapes.
     //
     // Loop-free by construction, and that pairing is the reason: /get/ returns
-    // desktop and Android visitors here, and this guard fires for iOS only.
-    // Nothing can bounce between the two.
+    // desktop visitors here, and this guard fires for iOS only. Nothing can
+    // bounce between the two.
     //
     // This is a net, not a replacement. /get/?src= stays the link to publish:
     // it is built to redirect, with a spinner and a fallback button, where
@@ -945,45 +552,15 @@
       location.replace('get/?src=' + encodeURIComponent(src) + (reelId ? '&r=' + reelId : ''));
     })();
 
-    // ── Hero waitlist, hidden only from people who can install ───────────
-    // The gate is `isIOS`, NOT `isAndroid`, because platform sniffing is a
-    // heuristic and the two mistakes cost wildly different amounts.
-    //
-    // isAndroid is a substring test for "Android" in the user agent, so it
-    // misses a real Android visitor who tapped "Request desktop site" (the UA
-    // becomes X11; Linux x86_64) or who browses with a UA-spoofing privacy
-    // browser. Gating on it hid the form from exactly the people it exists
-    // for. Gating on isIOS instead means an undetectable visitor still gets
-    // it — and the copy asks "On Android?", so anyone it does not apply to
-    // simply does not answer.
-    //
-    // So: a miss costs an Android visitor their only action; a false positive
-    // costs an iPhone visitor one ignorable line. Fail toward showing.
-    //
-    // Its own block rather than folded into the analytics glue above: that
-    // one returns early when SakinaLandingAnalytics is missing, so sharing its
-    // scope would let an ad-blocker eating Mixpanel hide the form too.
-    //
-    // Still hidden by default in the markup: the form needs JS to submit, so
-    // with scripts off it is better absent than present and inert.
-    (function () {
-      var box = document.getElementById('hero-waitlist');
-      if (!box) return;
-      var R = window.AppRedirect;
-      if (R && R.isIOS()) return;
-      box.hidden = false;
-    })();
-
     // ── No App Store badge for Android ───────────────────────────────────
     // From 2026-09-14 to 2026-10-14, 64 of the 70 App Store badge taps came
     // from Android phones inside Instagram. Every one of them landed on the
-    // store page of an iPhone app they cannot install, one tap away from the
-    // waitlist that was the only useful thing on offer.
+    // store page of an iPhone app they cannot install.
     //
-    // Gated on isAndroid, the opposite of the waitlist's gate above, for the
-    // same reason: a miss here (an Android visitor in desktop mode) leaves
-    // the badge where it always was; a false positive would hide the page's
-    // one earning action from an iPhone, and isAndroid cannot match an iPhone.
+    // Gated on isAndroid: a miss here (an Android visitor in desktop mode)
+    // leaves the badge where it always was, next to the Play badge; a false
+    // positive would hide the page's earning action from an iPhone, and
+    // isAndroid cannot match an iPhone.
     (function () {
       var R = window.AppRedirect;
       if (!R || !R.isAndroid()) return;
@@ -991,151 +568,63 @@
       for (var i = 0; i < links.length; i++) links[i].hidden = true;
     })();
 
-    // ── Android waitlist ─────────────────────────────────────────────────
-    // The Supabase ANON key, like the Mixpanel token above, is public by
-    // design — it is the same key already shipped inside every IPA. It is
-    // safe here specifically because `waitlist_signups` has RLS on with no
-    // policies and no grants: this key can call `join_waitlist` and cannot
-    // read a single row back. The SERVICE-ROLE key must never appear here.
+    // ── No Play badge for iPhone ─────────────────────────────────────────
+    // The mirror of the block above: a phone only sees its own store. Gated
+    // on isIOS, which cannot match an Android UA, so it can never leave an
+    // Android visitor without the Play badge. Desktop keeps both.
     (function () {
-      var W = window.SakinaWaitlist;
-      if (!W) return;
-      W.init({
-        url: 'https://smhvsqrxqoehqncphjrq.supabase.co',
-        key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtaHZzcXJ4cW9laHFuY3BoanJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1ODI3MDYsImV4cCI6MjA5MTE1ODcwNn0.O3uHbbD4NhTVWJVdQFIg0OIGhfzYHRc9Tz4o2EAh05Y'
-      });
+      var R = window.AppRedirect;
+      if (!R || !R.isIOS()) return;
+      var links = document.querySelectorAll('a.playstore-btn');
+      for (var i = 0; i < links.length; i++) links[i].hidden = true;
     })();
 
-    var NOTIFY_MESSAGES = {
-      joined: "You're on the list. We'll email you when Android is ready.",
-      invalid: 'That email doesn’t look right — mind checking it?',
-      error: 'Something went wrong. Please try again in a moment.'
-    };
-
-    function handleNotify(e) {
-      e.preventDefault();
-
-      var form = e.target;
-      var input = form.querySelector('input');
-      var button = form.querySelector('button');
-      // Scoped to this form's own container, not the document. There are two
-      // waitlist forms now, and a document-wide lookup would post the hero
-      // form's result into the status line of the section further down the
-      // page, where whoever submitted it cannot see it.
-      var status = form.parentNode.querySelector('.notify-status');
-      var channel = form.getAttribute('data-channel') || 'android_note';
-      var email = input.value;
-
-      function say(outcome) {
-        if (!status) return;
-        status.textContent = NOTIFY_MESSAGES[outcome] || NOTIFY_MESSAGES.error;
-        status.className =
-          'notify-status ' + (outcome === 'joined' ? 'is-ok' : 'is-bad');
-        status.hidden = false;
-      }
-
-      function done(outcome) {
-        try {
-          var A = window.SakinaLandingAnalytics;
-          // The EMAIL is never sent — only that the intent happened, and how
-          // it ended. The whole point of the allow-list in
-          // landing-analytics.js is that a call site like this one — the only
-          // one on the page that actually holds a person's address — cannot
-          // leak them even by accident.
-          if (A) {
-            A.track(A.EVENTS.waitlist, {
-              channel: channel,
-              outcome: outcome
-            });
-          }
-        } catch (_) { /* analytics never breaks the form */ }
-
-        say(outcome);
-
-        if (outcome === 'joined') {
-          // Retire the form rather than invite a second identical submission
-          // that the server would silently dedupe anyway.
-          form.hidden = true;
-        } else {
-          button.disabled = false;
-          button.textContent = 'Notify Me';
-        }
-      }
-
-      var W = window.SakinaWaitlist;
-      if (!W) { done('error'); return; }
-
-      button.disabled = true;
-      button.textContent = 'Joining…';
-      W.submit(email).then(done);
-    }
-
-    // ── Screens swipe deck ───────────────────────────────────────────────
-    // Keeps the dots in step with where the deck has been scrolled, and lets
-    // them scroll it. Progressive enhancement only: with this script blocked
-    // the deck is still a plain scroll-snap container you can swipe, and the
-    // dots simply stop tracking. Nothing here gates seeing a screenshot.
-    //
-    // Timers below are called bare, never window-prefixed. landing-globals
-    // greps this file for window-dot-name reads and asserts each one is a
-    // global some loaded module publishes; a prefixed timer call fails it.
-    // That grep does not skip comments, so naming one here would fail it too.
+    // ── Google Play links carry the install referrer ─────────────────────
+    // The same referrer /get/ builds (campaign-link.js playStoreUrl): the
+    // channel and, when there is one, the reel, which the app reads once on
+    // first open as install_referrer_read. A visit with no ?src= is reported
+    // as 'site'. data-store-url matters as much as href: with the package set,
+    // app-redirect.js intercepts every store tap on Android and escapes to
+    // data-store-url, falling back to the App Store URL when it is missing.
+    // Without a usable URL the static plain listing in the markup stays.
     (function () {
-      var deck = document.querySelector('.screen-grid');
-      var dots = [].slice.call(document.querySelectorAll('.screen-dot'));
-      if (!deck || !dots.length) return;
-
-      var settle;
-      var current = 0;
-
-      function sync() {
-        // clientWidth, not slide width: each slide is exactly one track wide.
-        var per = deck.clientWidth;
-        if (!per) return;
-        var i = Math.round(deck.scrollLeft / per);
-        if (i < 0) i = 0;
-        if (i > dots.length - 1) i = dots.length - 1;
-        current = i;
-        for (var n = 0; n < dots.length; n++) {
-          dots[n].setAttribute('aria-current', n === i ? 'true' : 'false');
-        }
+      var R = window.AppRedirect;
+      var C = window.SakinaCampaignLink;
+      if (!R || !C) return;
+      var src = null;
+      try {
+        src = new URLSearchParams(location.search).get('src');
+      } catch (e) { /* plain listing below still works */ }
+      var url = C.playStoreUrl(R.CONFIG.android.packageName, src || 'site', C.reelIdFrom(location.search));
+      if (!url) return;
+      var links = document.querySelectorAll('a.playstore-btn');
+      for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('href', url);
+        links[i].setAttribute('data-store-url', url);
       }
+    })();
 
-      deck.addEventListener('scroll', function () {
-        clearTimeout(settle);
-        settle = setTimeout(sync, 60);
-      }, { passive: true });
-
-      for (var n = 0; n < dots.length; n++) {
-        (function (index) {
-          dots[index].addEventListener('click', function () {
-            var left = deck.clientWidth * index;
-            // scrollTo on the deck, never scrollIntoView — the latter also
-            // yanks the page vertically to bring the slide into view.
-            var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (deck.scrollTo) {
-              deck.scrollTo({ left: left, behavior: calm ? 'auto' : 'smooth' });
-            } else {
-              deck.scrollLeft = left;
-            }
-          });
-        })(n);
+    // ── "Get the app" picks the store ────────────────────────────────────
+    // iPhone/iPad → App Store, Android → Google Play (the same referrer URL
+    // the Play badges now carry), anything else keeps href="#get" and scrolls
+    // to the closing section, where both badges and the QR are. Bound to
+    // app-redirect.js explicitly (bindElement de-dupes) so the in-app-browser
+    // escape applies to it like every badge.
+    (function () {
+      var R = window.AppRedirect;
+      var btn = document.getElementById('get-app');
+      if (!R || !btn) return;
+      var target = null;
+      if (R.isAndroid()) {
+        var play = document.querySelector('a.playstore-btn');
+        target = play && play.getAttribute('data-store-url');
+      } else if (R.isIOS()) {
+        target = R.CONFIG.ios.storeUrl;
       }
-
-      // Scroll offset is in pixels, so a rotation or window drag leaves the
-      // deck parked between two slides — half of one screenshot beside half of
-      // another, which is the mess this deck replaced. Re-anchor to whichever
-      // slide was showing, measured against the NEW track width.
-      addEventListener('resize', function () {
-        clearTimeout(settle);
-        settle = setTimeout(function () {
-          var per = deck.clientWidth;
-          if (per) deck.scrollLeft = current * per;
-          sync();
-        }, 120);
-      }, { passive: true });
-
-      sync();
+      if (!target) return;
+      btn.setAttribute('href', target);
+      btn.setAttribute('data-store-url', target);
+      R.bindElement(btn);
     })();
   </script>
 
