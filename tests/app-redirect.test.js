@@ -228,14 +228,15 @@ test('fireEscape is a no-op on plain desktop (nothing to escape)', () => {
 });
 
 // ---------------------------------------------------------------------
-// CONFIG defaults reflect the "no android app / no attribution links yet"
-// state described by the user, so nothing ships half-wired.
+// CONFIG defaults reflect the shipped state (Android live on Play since
+// 2026-12-14; no attribution links yet), so nothing ships half-wired.
 // ---------------------------------------------------------------------
 
-test('CONFIG defaults: android package is null, attribution map is empty', () => {
+// Android is live on Google Play since 2026-12-14, so the switch ships on.
+test('CONFIG defaults: android package is the live Play listing, attribution map is empty', () => {
   setNavigator({ userAgent: UA.desktopChrome });
   const AR = freshModule();
-  assert.equal(AR.CONFIG.android.packageName, null);
+  assert.equal(AR.CONFIG.android.packageName, 'com.sakina.app.sakina');
   assert.deepEqual(AR.CONFIG.attribution, {});
 });
 

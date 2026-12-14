@@ -8,11 +8,11 @@
  * Zero dependencies. Works as a plain <script> tag or an ES module.
  *
  * WHAT TO EDIT BEFORE SHIPPING
- *   See the CONFIG block below. Two things are placeholders on purpose:
- *     - CONFIG.android.packageName -> null (no Android app yet)
- *     - CONFIG.attribution         -> {} (no OneLink/Branch links given)
- *   Both degrade safely (see comments) and can be filled in later without
- *   touching any other logic.
+ *   See the CONFIG block below.
+ *     - CONFIG.android.packageName -> 'com.sakina.app.sakina' (Play is live
+ *       since 2026-12-14)
+ *     - CONFIG.attribution         -> {} (no OneLink/Branch links given; a
+ *       placeholder that degrades safely and can be filled in later)
  * -----------------------------------------------------------------------
  */
 (function (root, factory) {
@@ -35,13 +35,14 @@
       storeUrl: 'https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820'
     },
     android: {
-      // THE Android switch. Set to 'com.sakina.app.sakina' the day the Play
-      // listing is public (not before: until production access, the listing
-      // is "Not Found" to everyone outside the closed test). With it null,
-      // /get/ sends Android visitors to the homepage waitlist; set, it sends
-      // them straight to Google Play with the reel in the install referrer.
-      // Everything below checks this before doing anything Android-specific.
-      packageName: null
+      // THE Android switch, ON since 2026-12-14 (the Play listing is public,
+      // production release live). Set, /get/ sends Android visitors straight
+      // to Google Play with the channel and reel in the install referrer, and
+      // every store tap on Android opens the Play Store app (market intent).
+      // null turns all of that off again: /get/ hands Android to the
+      // homepage instead. Everything below checks this before doing anything
+      // Android-specific.
+      packageName: 'com.sakina.app.sakina'
     },
     // Optional per-channel attribution links (AppsFlyer OneLink, Branch, etc).
     // Populate as { instagram: 'https://xxx.onelink.me/abc/ig', tiktok: '...' }
