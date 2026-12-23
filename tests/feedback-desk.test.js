@@ -339,6 +339,58 @@ test('"Looking" and "Fixed" call founder_set_status', async () => {
   ]);
 });
 
+test('a fixed note in the list is struck through and badged; open ones are not', async () => {
+  const D = freshModule();
+  const fetch = fakeFetch([
+    [
+      'founder_list_feedback',
+      () =>
+        jsonResponse(200, {
+          pinned: [],
+          notes: [
+            note({ id: 'f', words: 'Done one', status: 'fixed', created_at: '2026-11-25T10:00:00Z' }),
+            note({ id: 'o', words: 'Open one', status: 'sent', created_at: '2026-11-24T10:00:00Z' })
+          ]
+        })
+    ]
+  ]);
+  const e = env({ fetch });
+  await D.start(e);
+  const rows = byClass(e.root, 'desk-row');
+  assert.equal(rows.length, 2);
+  assert.ok(rows[0].className.split(' ').includes('desk-fixed'));
+  assert.equal(byClass(rows[0], 'desk-done').length, 1);
+  assert.ok(rows[0].textContent.includes('✓ Fixed'));
+  assert.ok(!rows[1].className.split(' ').includes('desk-fixed'));
+  assert.equal(byClass(rows[1], 'desk-done').length, 0);
+});
+
+test('marking fixed says so, and the reopened note shows it is fixed', async () => {
+  const D = freshModule();
+  let status = 'sent';
+  const fetch = fakeFetch([
+    ['founder_set_status', (_u, b) => {
+      status = b.p_status;
+      return jsonResponse(204, null);
+    }],
+    ['founder_get_feedback', () => jsonResponse(200, Object.assign({}, FULL, { status }))],
+    ['/storage/v1/object/sign/', () => jsonResponse(200, { signedURL: '/object/sign/x?token=t' })],
+    ['founder_list_feedback', () => jsonResponse(200, { pinned: [], notes: [note({ id: 'n-1' })] })]
+  ]);
+  const e = env({ fetch, hash: '#note=n-1' });
+  await D.start(e);
+  await flush();
+  assert.equal(byClass(e.root, 'desk-done').length, 0);
+  byText(e.root, 'button', 'Mark fixed')[0].dispatch('click');
+  for (let i = 0; i < 6; i++) await flush();
+  assert.ok(e.root.textContent.includes('Marked fixed.'));
+  assert.equal(byClass(e.root, 'desk-done').length, 1);
+  const done = byText(e.root, 'button', 'Fixed ✓');
+  assert.equal(done.length, 1);
+  assert.equal(done[0].disabled, true, 'the current status cannot be re-clicked');
+  assert.equal(byText(e.root, 'button', 'Mark looking').length, 1, 'it can still be moved back to looking');
+});
+
 test('setStatus refuses anything but looking or fixed', async () => {
   const D = freshModule();
   const fetch = fakeFetch([]);

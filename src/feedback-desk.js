@@ -266,10 +266,12 @@
     }
     var list = el(doc, 'ul', 'desk-list');
     items.forEach(function (n) {
-      var row = el(doc, 'li', 'desk-row' + (n.pinned ? ' desk-pinned' : ''));
+      var fixed = n.status === 'fixed';
+      var row = el(doc, 'li', 'desk-row' + (n.pinned ? ' desk-pinned' : '') + (fixed ? ' desk-fixed' : ''));
       row.setAttribute('role', 'button');
       row.setAttribute('tabindex', '0');
       if (n.pinned) row.appendChild(el(doc, 'span', 'desk-flag', 'Waiting over 48 h'));
+      if (fixed) row.appendChild(el(doc, 'span', 'desk-done', '✓ Fixed'));
       row.appendChild(el(doc, 'span', 'desk-kind', kindLabel(n.kind)));
       row.appendChild(el(doc, 'span', 'desk-meta', statusLabel(n.status) + ' · ' + when(n.created_at)));
       var title = n.words || (n.chips && n.chips.length ? n.chips.join(', ') : '');
@@ -297,13 +299,16 @@
     return s;
   }
 
-  function renderNote(doc, root, n, handlers) {
+  /** flash: a line to show under the actions once drawn (e.g. 'Marked fixed.'). */
+  function renderNote(doc, root, n, handlers, flash) {
     clear(root);
+    var fixed = n.status === 'fixed';
     var back = el(doc, 'button', 'desk-link', '← All notes');
     back.setAttribute('type', 'button');
     back.addEventListener('click', handlers.onBack);
     root.appendChild(back);
 
+    if (fixed) root.appendChild(el(doc, 'span', 'desk-done', '✓ Fixed'));
     root.appendChild(el(doc, 'h2', null, kindLabel(n.kind)));
     root.appendChild(
       el(doc, 'p', 'desk-meta', statusLabel(n.status) + ' · ' + when(n.created_at) + (n.pinned ? ' · Waiting over 48 h' : ''))
@@ -311,7 +316,8 @@
     if (n.chips && n.chips.length) root.appendChild(el(doc, 'p', 'desk-meta', 'Chips: ' + n.chips.join(', ')));
     if (n.target) root.appendChild(el(doc, 'p', 'desk-meta', 'About: ' + n.target + (n.target_id ? ' ' + n.target_id : '')));
 
-    section(doc, root, 'Their words', n.words || '(no words, chips only)');
+    var words = section(doc, root, 'Their words', n.words || '(no words, chips only)');
+    if (fixed) words.className += ' desk-fixed';
     if (n.dua_words) section(doc, root, 'Their du‘ā’s words', n.dua_words);
 
     if (n.diag && typeof n.diag === 'object') {
@@ -366,9 +372,16 @@
     compose.appendChild(send);
 
     var actions = el(doc, 'div', 'desk-actions');
-    [['looking', 'Mark looking'], ['fixed', 'Mark fixed']].forEach(function (pair) {
-      var b = el(doc, 'button', 'desk-button desk-secondary', pair[1]);
+    [['looking', 'Mark looking', 'Looking ✓'], ['fixed', 'Mark fixed', 'Fixed ✓']].forEach(function (pair) {
+      var current = n.status === pair[0];
+      var b = el(doc, 'button', 'desk-button desk-secondary' + (current ? ' desk-current' : ''), current ? pair[2] : pair[1]);
       b.setAttribute('type', 'button');
+      if (current) {
+        // Already this status: shown as done, not clickable again.
+        b.disabled = true;
+        actions.appendChild(b);
+        return;
+      }
       b.addEventListener('click', function () {
         b.disabled = true;
         handlers.onStatus(pair[0]).then(function (ok) {
@@ -380,6 +393,7 @@
     });
     compose.appendChild(actions);
     compose.appendChild(line);
+    if (flash) line.textContent = flash;
     return shot;
   }
 
@@ -492,7 +506,7 @@
         .catch(fail);
     }
 
-    function openNote(noteId) {
+    function openNote(noteId, flash) {
       return fresh()
         .then(function () {
           return api.getFeedback(noteId);
@@ -517,7 +531,7 @@
             onStatus: function (status) {
               return api.setStatus(n.id, status).then(
                 function () {
-                  return openNote(n.id).then(function () {
+                  return openNote(n.id, status === 'fixed' ? 'Marked fixed.' : 'Marked looking.').then(function () {
                     return true;
                   });
                 },
@@ -526,7 +540,7 @@
                 }
               );
             }
-          });
+          }, flash);
           if (!shot) return;
           return api.signScreenshot(n.screenshot_path).then(
             function (signed) {
