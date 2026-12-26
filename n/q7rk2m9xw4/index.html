@@ -38,6 +38,12 @@
     .desk-row:hover, .desk-row:focus { border-color: var(--emerald-light); outline: none; }
     .desk-pinned { border-color: var(--gold); }
     .desk-flag { align-self: flex-start; background: var(--gold); color: #fff; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 10px; }
+    .desk-done { align-self: flex-start; display: block; width: fit-content; margin-top: 12px; background: var(--emerald); color: #fff; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 10px; }
+    .desk-row .desk-done { margin-top: 0; }
+    .desk-row.desk-fixed { opacity: 0.55; background: #F4F1EC; }
+    .desk-row.desk-fixed:hover, .desk-row.desk-fixed:focus { opacity: 0.85; }
+    .desk-fixed .desk-title, .desk-fixed .desk-kind, .desk-section.desk-fixed .desk-words { text-decoration: line-through; text-decoration-color: rgba(26,26,26,0.45); }
+    .desk-secondary.desk-current { background: var(--emerald); color: #fff; opacity: 1 !important; }
     .desk-kind { font-weight: 600; }
     .desk-title { white-space: pre-wrap; overflow-wrap: anywhere; }
     .desk-meta, .desk-muted { color: var(--muted); font-size: 0.9rem; }
