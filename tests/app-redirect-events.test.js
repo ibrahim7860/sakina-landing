@@ -190,7 +190,7 @@ test('Android TikTok with no Play package keeps the plain link', () => {
   setBrowserGlobals();
   setNavigator({ userAgent: ANDROID_TIKTOK_UA });
   const R = freshModule();
-  // The package is set by default since Play went live (2026-12-14); this
+  // The package is set by default since Play went live (2026-12-26); this
   // pins the switched-off state, which is what the test is about.
   R.CONFIG.android.packageName = null;
   const events = [];
@@ -201,7 +201,7 @@ test('Android TikTok with no Play package keeps the plain link', () => {
   assert.deepEqual(events, []);
 });
 
-// Play is live (2026-12-14): with the shipped package, an Android store tap
+// Play is live (2026-12-26): with the shipped package, an Android store tap
 // inside TikTok opens the Play Store app on the listing it was given.
 test('Android TikTok with the shipped Play package escapes to the Play Store app', () => {
   setBrowserGlobals();

@@ -10,7 +10,7 @@
  * WHAT TO EDIT BEFORE SHIPPING
  *   See the CONFIG block below.
  *     - CONFIG.android.packageName -> 'com.sakina.app.sakina' (Play is live
- *       since 2026-12-14)
+ *       since 2026-12-26)
  *     - CONFIG.attribution         -> {} (no OneLink/Branch links given; a
  *       placeholder that degrades safely and can be filled in later)
  * -----------------------------------------------------------------------
@@ -35,7 +35,7 @@
       storeUrl: 'https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820'
     },
     android: {
-      // THE Android switch, ON since 2026-12-14 (the Play listing is public,
+      // THE Android switch, ON since 2026-12-26 (the Play listing is public,
       // production release live). Set, /get/ sends Android visitors straight
       // to Google Play with the channel and reel in the install referrer, and
       // every store tap on Android opens the Play Store app (market intent).

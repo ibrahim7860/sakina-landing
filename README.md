@@ -51,7 +51,7 @@ says "Tap Open" behind it and waits 12s before showing the manual steps.) The
 `extbrowser` escape is undocumented Meta behaviour and can break in an app
 update, which is why the fallback button on `/get/` is not optional.
 
-## Android is on (since 2026-12-14)
+## Android is on (since 2026-12-26)
 
 Sakina is live on Google Play (`com.sakina.app.sakina`, production release), so
 the one-line switch is on: `CONFIG.android.packageName` in
@@ -70,7 +70,7 @@ its "Get the app" button carry `utm_source=<?src= or site>` (and the reel, when
 `?r=` is present), and every Android store tap opens the Play Store app through
 the same market intent. Android visitors see only the Play badge, iPhone
 visitors only the App Store badge, desktop both plus a QR code for
-`/get/?src=site_qr`. The homepage waitlist is gone (2026-12-14).
+`/get/?src=site_qr`. The homepage waitlist is gone (2026-12-26).
 
 ## Reading the redirect events
 
@@ -80,7 +80,7 @@ visitors only the App Store badge, desktop both plus a QR code for
 | `landing_redirect_attempted` | `auto` / `button` | `/get/` fired the escape on arrival, or the visitor tapped the fallback button |
 | `landing_redirect_failed` | `fallback_shown` | The timer ran out and the manual button was painted. **Not** proof of a lost visitor |
 | `landing_redirect_left` | `before_fallback` / `after_fallback` | The page was hidden or unloaded after an escape — the visitor left for the store |
-| `landing_store_cta_tapped` | `app_store` / `google_play` | A homepage store tap. `channel` is the surface: `hero`, `closing` or `header` ("Get the app" on a phone; on desktop it only scrolls and is not counted). `outcome` is the store, since 2026-12-14; older events are all App Store taps with `channel=hero` and no `outcome` |
+| `landing_store_cta_tapped` | `app_store` / `google_play` | A homepage store tap. `channel` is the surface: `hero`, `closing` or `header` ("Get the app" on a phone; on desktop it only scrolls and is not counted). `outcome` is the store, since 2026-12-26; older events are all App Store taps with `channel=hero` and no `outcome` |
 
 Every event carries Mixpanel's `mp_country_code`, `$region` and `$city` from
 2026-10-29 on (the sender now passes `ip=1`; Mixpanel drops the IP itself).
@@ -96,17 +96,17 @@ ones carrying a `reel` property.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole landing page — markup, styles, and the inline glue script (Noor redesign, 2026-12-14) |
+| `index.html` | The whole landing page — markup, styles, and the inline glue script (Noor redesign, 2026-12-26) |
 | `get/index.html` | Share link target (`/get/`). Escapes Instagram / Threads / Facebook in-app browsers straight to the App Store |
 | `src/app-redirect.js` | The escape system itself. Zero dependencies, UMD |
 | `src/landing-analytics.js` | Mixpanel `/track` calls for landing + redirect events |
-| `src/waitlist.js` | The old Android waitlist signup (Supabase PostgREST). No page loads it since 2026-12-14; kept, with its tests, in case a waitlist is ever needed again |
+| `src/waitlist.js` | The old Android waitlist signup (Supabase PostgREST). No page loads it since 2026-12-26; kept, with its tests, in case a waitlist is ever needed again |
 | `n/q7rk2m9xw4/index.html` | The founders' reply desk for in-app feedback (unlinked, `noindex`) — see below |
 | `src/feedback-desk.js` | The desk itself: magic-link sign-in, the notes list, one note, reply and status. Zero dependencies, UMD |
 | `tests/` | `node:test` suites over `src/` and the `index.html` glue |
 | `assets/` | Logo, favicons, store badges, and the link-preview card |
 | `assets/v2/` | The homepage's own images and fonts (Noor redesign) — see below |
-| `assets/screens/` | Real 1.3.0 app captures from the old homepage. No page uses them since 2026-12-14 |
+| `assets/screens/` | Real 1.3.0 app captures from the old homepage. No page uses them since 2026-12-26 |
 | `tools/og-image.html` | Source for `assets/og-image.png` — see below |
 
 ## Homepage assets (`assets/v2/`)
@@ -155,7 +155,7 @@ row; the committed copy is the same artwork trimmed to its bounding box, with
 the clear space restored by the row gap and the hero's padding. Neither mark is
 recoloured or redrawn.
 
-Since 2026-12-14 both badges are live links: Google Play goes to the listing
+Since 2026-12-26 both badges are live links: Google Play goes to the listing
 with an install referrer (see "Android is on"). Phones see only their own
 store's badge.
 
