@@ -51,26 +51,34 @@ says "Tap Open" behind it and waits 12s before showing the manual steps.) The
 `extbrowser` escape is undocumented Meta behaviour and can break in an app
 update, which is why the fallback button on `/get/` is not optional.
 
-## Android is on (since 2026-12-14)
+## Turning on Android
 
-Sakina is live on Google Play (`com.sakina.app.sakina`, production release), so
-the one-line switch is on: `CONFIG.android.packageName` in
-`src/app-redirect.js` is `'com.sakina.app.sakina'`. Setting it back to `null`
-turns every Android path below off again.
+`/get/` sends Android visitors to the homepage waitlist until one line changes:
+`CONFIG.android.packageName` in `src/app-redirect.js`. Set it to
+`'com.sakina.app.sakina'` **the day the Play listing is public**, not before:
+until production access, the listing is "Not Found" to everyone outside the
+closed test.
 
-With it set, an Android tap on `/get/?src=ig_dm&r=<media id>` opens the Play
+Once it is set, an Android tap on `/get/?src=ig_dm&r=<media id>` opens the Play
 Store app on the Sakina listing, with the channel and the reel in the install
 referrer (`utm_source=ig_dm&utm_medium=landing&utm_content=<media id>`). The app
 reads that once on first open and reports it as `install_referrer_read`, so
 Android installs are attributed per reel the way App Store campaign links are
 on iOS. Check it on a real Android phone inside Instagram after flipping.
 
-The homepage uses the same referrer: its Google Play badges and, on Android,
-its "Get the app" button carry `utm_source=<?src= or site>` (and the reel, when
-`?r=` is present), and every Android store tap opens the Play Store app through
-the same market intent. Android visitors see only the Play badge, iPhone
-visitors only the App Store badge, desktop both plus a QR code for
-`/get/?src=site_qr`. The homepage waitlist is gone (2026-12-14).
+The homepage is the other half of the switch, and it flips on the same day.
+Until then it offers Android the waitlist ("On Android? Join the waitlist")
+where the Google Play badge will go: in the hero (`#hero-waitlist`, the first
+screen an Android visitor sent by `/get/` sees) and in the closing section.
+Both are hidden from iPhone visitors, who see only the App Store badge; Android
+visitors see only the waitlist, and their header button reads "Join the
+waitlist"; desktop sees the badge, the waitlist and a QR code for
+`/get/?src=site_qr`. On the day, in `index.html`: each `<div class="waitlist">`
+block becomes a Google Play badge link, "Free to download on iPhone." becomes
+"Free to download on iPhone and Android.", and the waitlist glue (`waitlist.js`,
+`handleNotify`) goes. PR #18 (`feat/noor-site-refresh`) is that change, with the
+tests that expect the package set; rebase it onto `master` rather than redoing
+it by hand.
 
 ## Reading the redirect events
 
@@ -80,7 +88,8 @@ visitors only the App Store badge, desktop both plus a QR code for
 | `landing_redirect_attempted` | `auto` / `button` | `/get/` fired the escape on arrival, or the visitor tapped the fallback button |
 | `landing_redirect_failed` | `fallback_shown` | The timer ran out and the manual button was painted. **Not** proof of a lost visitor |
 | `landing_redirect_left` | `before_fallback` / `after_fallback` | The page was hidden or unloaded after an escape — the visitor left for the store |
-| `landing_store_cta_tapped` | `app_store` / `google_play` | A homepage store tap. `channel` is the surface: `hero`, `closing` or `header` ("Get the app" on a phone; on desktop it only scrolls and is not counted). `outcome` is the store, since 2026-12-14; older events are all App Store taps with `channel=hero` and no `outcome` |
+| `landing_store_cta_tapped` | `app_store` | A homepage store tap. `channel` is the surface: `hero`, `closing` or `header` ("Get the app" on an iPhone; on desktop and Android it only scrolls and is not counted). `outcome` is the store: only `app_store` until the Play badges replace the waitlist, then `google_play` too. Events from the old homepage are all App Store taps with `channel=hero` and no `outcome` |
+| `landing_waitlist_tapped` | `joined` / `invalid` / `error` | A homepage waitlist submit. `channel` is the form: `hero` or `android_note` (the closing section). The email itself is never sent to Mixpanel |
 
 Every event carries Mixpanel's `mp_country_code`, `$region` and `$city` from
 2026-10-29 on (the sender now passes `ip=1`; Mixpanel drops the IP itself).
@@ -96,17 +105,17 @@ ones carrying a `reel` property.
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole landing page — markup, styles, and the inline glue script (Noor redesign, 2026-12-14) |
+| `index.html` | The whole landing page — markup, styles, and the inline glue script (Noor redesign) |
 | `get/index.html` | Share link target (`/get/`). Escapes Instagram / Threads / Facebook in-app browsers straight to the App Store |
 | `src/app-redirect.js` | The escape system itself. Zero dependencies, UMD |
 | `src/landing-analytics.js` | Mixpanel `/track` calls for landing + redirect events |
-| `src/waitlist.js` | The old Android waitlist signup (Supabase PostgREST). No page loads it since 2026-12-14; kept, with its tests, in case a waitlist is ever needed again |
+| `src/waitlist.js` | Android waitlist signup, posted to Supabase PostgREST |
 | `n/q7rk2m9xw4/index.html` | The founders' reply desk for in-app feedback (unlinked, `noindex`) — see below |
 | `src/feedback-desk.js` | The desk itself: magic-link sign-in, the notes list, one note, reply and status. Zero dependencies, UMD |
 | `tests/` | `node:test` suites over `src/` and the `index.html` glue |
 | `assets/` | Logo, favicons, store badges, and the link-preview card |
 | `assets/v2/` | The homepage's own images and fonts (Noor redesign) — see below |
-| `assets/screens/` | Real 1.3.0 app captures from the old homepage. No page uses them since 2026-12-14 |
+| `assets/screens/` | Real 1.3.0 app captures from the old homepage. No page uses them since the Noor redesign |
 | `tools/og-image.html` | Source for `assets/og-image.png` — see below |
 
 ## Homepage assets (`assets/v2/`)
@@ -155,9 +164,10 @@ row; the committed copy is the same artwork trimmed to its bounding box, with
 the clear space restored by the row gap and the hero's padding. Neither mark is
 recoloured or redrawn.
 
-Since 2026-12-14 both badges are live links: Google Play goes to the listing
-with an install referrer (see "Android is on"). Phones see only their own
-store's badge.
+The homepage shows only the App Store badge. The Google Play badge is not on
+it until the Play listing is public (see "Turning on Android"): the waitlist
+form stands in its place, because a live-looking Play button would send people
+to a "Not Found" page. The invite page (`/r/`) still uses the file.
 
 ## Regenerating the link-preview image
 

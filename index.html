@@ -72,9 +72,34 @@ h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:-0.01em;text-wrap:balan
 .hero h1 .l1,.hero h1 .soft{display:block;text-wrap:balance}
 .hero h1 .soft{color:var(--navy)}
 .hero p{font-size:20px;line-height:1.5;color:#0E2C4A;max-width:470px;margin:22px 0 30px}
-.badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.badges{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:flex-end}
 .badges a{display:block}
 .badges img{height:54px;width:auto}
+
+/* ---------- Android waitlist ----------
+   Stands where the Google Play badge will go, in the hero and in the closing
+   section, until the Play listing is public. One white pill the height of
+   the App Store badge beside it; the note and status lines take their colour
+   from the section's own `p` rule (navy on the sky, lilac on the night). */
+.waitlist{width:330px;max-width:100%;text-align:left}
+.waitlist[hidden]{display:none}
+.waitlist .waitlist-note,.waitlist .notify-status{font-size:15px;line-height:1.3;max-width:none;margin:0;padding:0 8px}
+.waitlist .waitlist-note{margin-bottom:8px}
+.waitlist .notify-status{margin-top:8px;font-weight:600}
+.waitlist .notify-status.is-bad{color:#8C1D18}
+.closing .waitlist .notify-status.is-bad{color:#FFB4AB}
+.notify-form{display:flex;align-items:center;gap:6px;height:54px;padding:5px 5px 5px 20px;border-radius:999px;background:#fff;box-shadow:0 2px 0 rgba(16,48,79,.18)}
+/* `display:flex` above outranks the UA stylesheet's [hidden], so without
+   this the form stays on screen after a successful signup. */
+.notify-form[hidden]{display:none}
+.notify-form:focus-within{outline:3px solid rgba(16,48,79,.35);outline-offset:2px}
+.closing .notify-form:focus-within{outline-color:rgba(255,255,255,.6)}
+/* 16px, not smaller: iOS Safari zooms the page on focus below that. */
+.notify-form input{flex:1;min-width:0;height:100%;border:0;outline:0;padding:0;background:transparent;font-family:var(--body);font-size:16px;color:var(--ink)}
+.notify-form input::placeholder{color:#8A8490}
+.notify-btn{flex:none;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--head);font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer}
+.notify-btn[disabled]{opacity:.6;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hero-noor{position:relative;z-index:2;display:flex;justify-content:center;align-self:end;margin-bottom:58px}
 .hero-noor img{width:410px;height:auto;transform-origin:50% 96%;animation:breathe 3.6s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-6px) scale(.992,1.012)}}
@@ -172,6 +197,7 @@ footer small{color:var(--ink2);font-size:14px}
   .hero p{font-size:17px;margin:16px auto 22px;max-width:340px}
   .badges{justify-content:center}
   .badges img{height:46px}
+  .waitlist{width:100%;max-width:340px;text-align:center}
   .hero-noor{margin:18px 0 44px}
   .hero-noor img{width:230px}
   .horizon{height:90px}
@@ -217,6 +243,9 @@ footer small{color:var(--ink2);font-size:14px}
   .closing h2{font-size:40px}
   .closing p{margin:12px auto 22px;font-size:17px}
   .qr-block{display:none}
+  /* The QR is gone here, so the row is the badges alone: let them span the
+     section and centre, like everything above them. */
+  .closing .get-row{display:block}
   .closing-noor{bottom:34px}
   .closing-noor img{width:170px}
   .c1{left:4%;top:auto;bottom:250px;width:84px}
@@ -238,8 +267,9 @@ html{scroll-behavior:smooth}
     <a class="brand" href="#top" aria-label="Sakina home">
       <img src="assets/v2/noor-mark.webp" width="52" height="52" alt="Sakina">
     </a>
-    <!-- Desktop: scrolls to the closing section (badges + QR). On a phone the
-         script below points it straight at that phone's store. -->
+    <!-- Desktop: scrolls to the closing section (badge, waitlist, QR). The
+         script below points an iPhone straight at the App Store, and turns it
+         into "Join the waitlist" on Android, which has no store to go to yet. -->
     <a class="btn btn-light" id="get-app" href="#get" data-cta="header">Get the app</a>
   </div>
 </header>
@@ -257,7 +287,25 @@ html{scroll-behavior:smooth}
       <p>Sakina keeps you asking Allah, one quiet night at a time, with your du‘ās in Arabic and their meaning.</p>
       <div class="badges">
         <a class="store-btn appstore-btn" data-cta="hero" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener"><img src="assets/app-store-badge.svg" width="120" height="40" alt="Download on the App Store"></a>
-        <a class="store-btn playstore-btn" data-cta="hero" href="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" data-store-url="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" target="_blank" rel="noopener"><img src="assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play"></a>
+        <!-- ANDROID WAITLIST (hero). This block is the Google Play badge's
+             seat: the day the Play listing is public it is replaced by the
+             badge (README, "Turning on Android"). /get/ hands Android visitors
+             to this page while there is no Play package, and this form is the
+             one thing the page can offer them, so it sits in the first screen.
+             Hidden by default and shown by the script at the foot of the page
+             to everyone except iPhone visitors: they CAN install, and an email
+             field beside the install button competes with it. The form needs
+             JS to submit, so with scripts off it is better absent than inert. -->
+        <div class="waitlist" id="hero-waitlist" hidden>
+          <p class="waitlist-note">On Android? Join the waitlist</p>
+          <form class="notify-form" data-channel="hero" onsubmit="handleNotify(event)">
+            <label class="sr-only" for="hero-notify-email">Your email address</label>
+            <input id="hero-notify-email" name="email" type="email" placeholder="your@email.com"
+                   autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
+            <button type="submit" class="notify-btn">Notify Me</button>
+          </form>
+          <p class="notify-status" role="status" aria-live="polite" hidden></p>
+        </div>
       </div>
     </div>
     <div class="hero-noor">
@@ -388,15 +436,27 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <div class="closing-copy">
       <h2>Allah hears every word.<br>Start tonight.</h2>
-      <p>Free to download on iPhone and Android.</p>
+      <p>Free to download on iPhone.</p>
       <div class="get-row">
         <div class="badges">
           <a class="store-btn appstore-btn" data-cta="closing" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener"><img src="assets/app-store-badge.svg" width="120" height="40" loading="lazy" alt="Download on the App Store"></a>
-          <a class="store-btn playstore-btn" data-cta="closing" href="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" data-store-url="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" target="_blank" rel="noopener"><img src="assets/google-play-badge.png" width="564" height="168" loading="lazy" alt="Get it on Google Play"></a>
+          <!-- ANDROID WAITLIST (closing). The Google Play badge's seat here
+               too; same rules as the hero block. -->
+          <div class="waitlist" hidden>
+            <p class="waitlist-note">On Android? Join the waitlist</p>
+            <form class="notify-form" data-channel="android_note" onsubmit="handleNotify(event)">
+              <label class="sr-only" for="notify-email">Your email address</label>
+              <input id="notify-email" name="email" type="email" placeholder="your@email.com"
+                     autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required />
+              <button type="submit" class="notify-btn">Notify Me</button>
+            </form>
+            <p class="notify-status" role="status" aria-live="polite" hidden></p>
+          </div>
         </div>
         <!-- Desktop only (hidden under 980px). Encodes https://sakina.page/get/?src=site_qr,
-             so a scan goes through /get/ (right store per phone) and is counted
-             as its own channel. Regenerate with segno if the URL changes. -->
+             so a scan goes through /get/ (App Store on an iPhone; an Android
+             phone comes back to this page's waitlist until Play is live) and is
+             counted as its own channel. Regenerate with segno if the URL changes. -->
         <div class="qr-block">
           <div class="qr"><img src="assets/v2/qr-get.svg" width="80" height="80" loading="lazy" alt="QR code: scan to get Sakina on your phone"></div>
           <div class="qr-cap">Or scan with your phone camera</div>
@@ -426,6 +486,7 @@ html{scroll-behavior:smooth}
   <script src="src/landing-analytics.js"></script>
   <script src="src/campaign-link.js"></script>
   <script src="src/app-redirect.js"></script>
+  <script src="src/waitlist.js"></script>
   <script>
     // ── Landing telemetry ────────────────────────────────────────────────
     // The Mixpanel PROJECT token is write-only and public by design — it is
@@ -462,8 +523,9 @@ html{scroll-behavior:smooth}
       }
 
       // channel comes from ?src=, which /get/ forwards when it hands a visitor
-      // here (desktop). Without reading it, every one of those arrivals is
-      // anonymous.
+      // here — desktop, and Android until there is a Play listing. Without
+      // reading it, every one of those arrivals is anonymous, and they are the
+      // ones most likely to join the waitlist rather than install.
       function channel() {
         try {
           return new URLSearchParams(location.search).get('src') || 'none';
@@ -483,7 +545,7 @@ html{scroll-behavior:smooth}
         return R ? R.inAppBrowserName() : 'none';
       }
 
-      // `page` because /get/ forwards desktop visitors here, so one bio tap
+      // `page` because /get/ forwards Android and desktop here, so one bio tap
       // logs landing_viewed on both pages. in_app_browser because without it
       // ~40% of all views read as "undefined" and the Instagram share of
       // traffic could only be guessed.
@@ -498,11 +560,13 @@ html{scroll-behavior:smooth}
       // Fired on every store tap, in-app browser or not — this is the
       // conversion denominator, so it must not depend on the escape path.
       // channel = which surface (hero, closing, header); outcome = which store
-      // the tap went to. Until 2026-12-14 only the App Store badge existed, so
-      // older events have channel 'hero' and no outcome. The header button on
-      // desktop only scrolls to #get, which is not a store tap and is not
-      // counted. The href is read at tap time because the script below
-      // rewrites the header and Play links after load.
+      // the tap went to. Only the App Store has links today, so every outcome
+      // is 'app_store'; 'google_play' starts the day the Play badges replace
+      // the waitlist. Events from the old homepage have channel 'hero' and no
+      // outcome. The header button only scrolls on desktop (#get) and on
+      // Android (the waitlist), which is not a store tap and is not counted.
+      // The href is read at tap time because the script below rewrites the
+      // header link after load.
       var ctas = document.querySelectorAll('a[data-cta]');
       for (var i = 0; i < ctas.length; i++) {
         ctas[i].addEventListener('click', function () {
@@ -530,8 +594,8 @@ html{scroll-behavior:smooth}
     // when they are NOT on iOS. So forward them to the page that escapes.
     //
     // Loop-free by construction, and that pairing is the reason: /get/ returns
-    // desktop visitors here, and this guard fires for iOS only. Nothing can
-    // bounce between the two.
+    // desktop and Android visitors here, and this guard fires for iOS only.
+    // Nothing can bounce between the two.
     //
     // This is a net, not a replacement. /get/?src= stays the link to publish:
     // it is built to redirect, with a spinner and a fallback button, where
@@ -552,15 +616,41 @@ html{scroll-behavior:smooth}
       location.replace('get/?src=' + encodeURIComponent(src) + (reelId ? '&r=' + reelId : ''));
     })();
 
+    // ── Waitlist, hidden only from people who can install ────────────────
+    // The gate is `isIOS`, NOT `isAndroid`, because platform sniffing is a
+    // heuristic and the two mistakes cost wildly different amounts.
+    //
+    // isAndroid is a substring test for "Android" in the user agent, so it
+    // misses a real Android visitor who tapped "Request desktop site" (the UA
+    // becomes X11; Linux x86_64) or who browses with a UA-spoofing privacy
+    // browser. Gating on it hid the form from exactly the people it exists
+    // for. Gating on isIOS instead means an undetectable visitor still gets
+    // it — and the copy asks "On Android?", so anyone it does not apply to
+    // simply does not answer. Desktop therefore sees it beside the badge.
+    //
+    // So: a miss costs an Android visitor their only action; a false positive
+    // costs an iPhone visitor one ignorable line. Fail toward showing.
+    //
+    // Its own block rather than folded into the analytics glue above: that
+    // one returns early when SakinaLandingAnalytics is missing, so sharing its
+    // scope would let an ad-blocker eating Mixpanel hide the forms too.
+    (function () {
+      var R = window.AppRedirect;
+      if (R && R.isIOS()) return;
+      var boxes = document.querySelectorAll('.waitlist');
+      for (var i = 0; i < boxes.length; i++) boxes[i].hidden = false;
+    })();
+
     // ── No App Store badge for Android ───────────────────────────────────
     // From 2026-09-14 to 2026-10-14, 64 of the 70 App Store badge taps came
     // from Android phones inside Instagram. Every one of them landed on the
-    // store page of an iPhone app they cannot install.
+    // store page of an iPhone app they cannot install, one tap away from the
+    // waitlist that was the only useful thing on offer.
     //
-    // Gated on isAndroid: a miss here (an Android visitor in desktop mode)
-    // leaves the badge where it always was, next to the Play badge; a false
-    // positive would hide the page's earning action from an iPhone, and
-    // isAndroid cannot match an iPhone.
+    // Gated on isAndroid, the opposite of the waitlist's gate above, for the
+    // same reason: a miss here (an Android visitor in desktop mode) leaves
+    // the badge where it always was; a false positive would hide the page's
+    // one earning action from an iPhone, and isAndroid cannot match an iPhone.
     (function () {
       var R = window.AppRedirect;
       if (!R || !R.isAndroid()) return;
@@ -568,64 +658,116 @@ html{scroll-behavior:smooth}
       for (var i = 0; i < links.length; i++) links[i].hidden = true;
     })();
 
-    // ── No Play badge for iPhone ─────────────────────────────────────────
-    // The mirror of the block above: a phone only sees its own store. Gated
-    // on isIOS, which cannot match an Android UA, so it can never leave an
-    // Android visitor without the Play badge. Desktop keeps both.
-    (function () {
-      var R = window.AppRedirect;
-      if (!R || !R.isIOS()) return;
-      var links = document.querySelectorAll('a.playstore-btn');
-      for (var i = 0; i < links.length; i++) links[i].hidden = true;
-    })();
-
-    // ── Google Play links carry the install referrer ─────────────────────
-    // The same referrer /get/ builds (campaign-link.js playStoreUrl): the
-    // channel and, when there is one, the reel, which the app reads once on
-    // first open as install_referrer_read. A visit with no ?src= is reported
-    // as 'site'. data-store-url matters as much as href: with the package set,
-    // app-redirect.js intercepts every store tap on Android and escapes to
-    // data-store-url, falling back to the App Store URL when it is missing.
-    // Without a usable URL the static plain listing in the markup stays.
-    (function () {
-      var R = window.AppRedirect;
-      var C = window.SakinaCampaignLink;
-      if (!R || !C) return;
-      var src = null;
-      try {
-        src = new URLSearchParams(location.search).get('src');
-      } catch (e) { /* plain listing below still works */ }
-      var url = C.playStoreUrl(R.CONFIG.android.packageName, src || 'site', C.reelIdFrom(location.search));
-      if (!url) return;
-      var links = document.querySelectorAll('a.playstore-btn');
-      for (var i = 0; i < links.length; i++) {
-        links[i].setAttribute('href', url);
-        links[i].setAttribute('data-store-url', url);
-      }
-    })();
-
-    // ── "Get the app" picks the store ────────────────────────────────────
-    // iPhone/iPad → App Store, Android → Google Play (the same referrer URL
-    // the Play badges now carry), anything else keeps href="#get" and scrolls
-    // to the closing section, where both badges and the QR are. Bound to
-    // app-redirect.js explicitly (bindElement de-dupes) so the in-app-browser
-    // escape applies to it like every badge.
+    // ── "Get the app" follows the phone ──────────────────────────────────
+    // iPhone/iPad → the App Store, bound to app-redirect.js explicitly
+    // (bindElement de-dupes) so the in-app-browser escape applies to it like
+    // every badge. Android has no store to go to yet, so the button says what
+    // the page can actually give them and takes them to the hero waitlist
+    // with the email field focused. Anything else keeps href="#get" and
+    // scrolls to the closing section, where the badge, the waitlist and the
+    // QR are. A missed Android phone (desktop mode) gets that too.
     (function () {
       var R = window.AppRedirect;
       var btn = document.getElementById('get-app');
       if (!R || !btn) return;
-      var target = null;
       if (R.isAndroid()) {
-        var play = document.querySelector('a.playstore-btn');
-        target = play && play.getAttribute('data-store-url');
-      } else if (R.isIOS()) {
-        target = R.CONFIG.ios.storeUrl;
+        btn.textContent = 'Join the waitlist';
+        btn.setAttribute('href', '#hero-waitlist');
+        btn.addEventListener('click', function (e) {
+          var field = document.getElementById('hero-notify-email');
+          if (!field) return;
+          // Not the fragment jump: Chrome drops the focus again when it
+          // navigates to a target that cannot take it. focus() scrolls.
+          e.preventDefault();
+          field.focus();
+        });
+        return;
       }
-      if (!target) return;
+      if (!R.isIOS()) return;
+      var target = R.CONFIG.ios.storeUrl;
       btn.setAttribute('href', target);
       btn.setAttribute('data-store-url', target);
       R.bindElement(btn);
     })();
+
+    // ── Android waitlist ─────────────────────────────────────────────────
+    // The Supabase ANON key, like the Mixpanel token above, is public by
+    // design — it is the same key already shipped inside every IPA. It is
+    // safe here specifically because `waitlist_signups` has RLS on with no
+    // policies and no grants: this key can call `join_waitlist` and cannot
+    // read a single row back. The SERVICE-ROLE key must never appear here.
+    (function () {
+      var W = window.SakinaWaitlist;
+      if (!W) return;
+      W.init({
+        url: 'https://smhvsqrxqoehqncphjrq.supabase.co',
+        key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtaHZzcXJ4cW9laHFuY3BoanJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1ODI3MDYsImV4cCI6MjA5MTE1ODcwNn0.O3uHbbD4NhTVWJVdQFIg0OIGhfzYHRc9Tz4o2EAh05Y'
+      });
+    })();
+
+    var NOTIFY_MESSAGES = {
+      joined: "You're on the list. We'll email you when Android is ready.",
+      invalid: 'That email doesn’t look right — mind checking it?',
+      error: 'Something went wrong. Please try again in a moment.'
+    };
+
+    function handleNotify(e) {
+      e.preventDefault();
+
+      var form = e.target;
+      var input = form.querySelector('input');
+      var button = form.querySelector('button');
+      // Scoped to this form's own container, not the document. There are two
+      // waitlist forms, and a document-wide lookup would post the hero form's
+      // result into the status line of the closing section, where whoever
+      // submitted it cannot see it.
+      var status = form.parentNode.querySelector('.notify-status');
+      var channel = form.getAttribute('data-channel') || 'android_note';
+      var email = input.value;
+
+      function say(outcome) {
+        if (!status) return;
+        status.textContent = NOTIFY_MESSAGES[outcome] || NOTIFY_MESSAGES.error;
+        status.className =
+          'notify-status ' + (outcome === 'joined' ? 'is-ok' : 'is-bad');
+        status.hidden = false;
+      }
+
+      function done(outcome) {
+        try {
+          var A = window.SakinaLandingAnalytics;
+          // The EMAIL is never sent — only that the intent happened, and how
+          // it ended. The whole point of the allow-list in
+          // landing-analytics.js is that a call site like this one — the only
+          // one on the page that actually holds a person's address — cannot
+          // leak them even by accident.
+          if (A) {
+            A.track(A.EVENTS.waitlist, {
+              channel: channel,
+              outcome: outcome
+            });
+          }
+        } catch (_) { /* analytics never breaks the form */ }
+
+        say(outcome);
+
+        if (outcome === 'joined') {
+          // Retire the form rather than invite a second identical submission
+          // that the server would silently dedupe anyway.
+          form.hidden = true;
+        } else {
+          button.disabled = false;
+          button.textContent = 'Notify Me';
+        }
+      }
+
+      var W = window.SakinaWaitlist;
+      if (!W) { done('error'); return; }
+
+      button.disabled = true;
+      button.textContent = 'Joining…';
+      W.submit(email).then(done);
+    }
   </script>
 
 </body>

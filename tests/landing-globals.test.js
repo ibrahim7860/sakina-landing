@@ -174,3 +174,30 @@ test('the homepage names the webview through app-redirect.js, so TikTok is repor
   assert.match(html, /R\.inAppBrowserName\(\)/);
   assert.doesNotMatch(html, /R\.isInstagramInApp\(\) \? 'instagram' : 'facebook'/);
 });
+
+// The homepage and the Android switch have to agree. While
+// CONFIG.android.packageName is null there is no public Play listing, /get/
+// hands every Android visitor to this page, and the waitlist is the one thing
+// it can offer them: a Play badge here would send most of the reel traffic to
+// "Not Found". The day the package is set the Play badges replace the
+// waitlist, and this test steps aside.
+test('while the Android switch is off, the homepage offers the waitlist and no Google Play link', (t) => {
+  const redirect = fs.readFileSync(path.join(ROOT, 'src/app-redirect.js'), 'utf8');
+  if (!/packageName:\s*null\b/.test(redirect)) {
+    t.skip('Android is on: the Play badges replace the waitlist');
+    return;
+  }
+  assert.doesNotMatch(html, /href="[^"]*play\.google\.com/, 'a Google Play link with no public listing');
+  assert.doesNotMatch(html, /Get it on Google Play|iPhone and Android/);
+
+  // In the hero, so it is in the first screen /get/ lands an Android visitor
+  // on, and hidden until the script shows it.
+  const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<div class="proof">'));
+  assert.match(hero, /<div class="waitlist" id="hero-waitlist" hidden>/);
+  assert.equal((html.match(/<form class="notify-form" [^>]*onsubmit="handleNotify\(event\)"/g) || []).length, 2);
+  assert.ok(html.includes('<script src="src/waitlist.js">'), 'the forms cannot submit without waitlist.js');
+
+  // Shown to everyone except iPhone: gating on isAndroid hid it from Android
+  // visitors in desktop mode, the people it exists for.
+  assert.match(html, /if \(R && R\.isIOS\(\)\) return;\s*var boxes = document\.querySelectorAll\('\.waitlist'\);/);
+});
