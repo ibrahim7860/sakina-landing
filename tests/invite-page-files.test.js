@@ -39,13 +39,13 @@ test('App Store: the site’s own URL and badge', () => {
   assert.equal(html, html.replace('apps.apple.com/app/', ''), 'the plain listing URL, never a campaign link');
 });
 
-test('Google Play: the site’s badge, shown as the homepage shows it (no public listing yet)', () => {
+test('Google Play: the site’s badge links to the public listing, never "Coming soon"', () => {
   const html = page();
-  assert.ok(html.includes('src="../assets/google-play-badge.png"'));
-  // Exactly as index.html: not a link until the Play listing is public.
-  assert.doesNotMatch(html, /play\.google\.com/);
-  assert.match(html, /<div class="store-btn is-soon">/);
-  assert.match(html, /<span class="soon-tag">Coming soon<\/span>/);
+  assert.match(
+    html,
+    /<a class="store-btn" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.sakina\.app\.sakina" target="_blank" rel="noopener">\s*<img src="\.\.\/assets\/google-play-badge\.png"[^>]*alt="Get it on Google Play">\s*<\/a>/
+  );
+  assert.doesNotMatch(html, /coming soon|is-soon|soon-tag/i);
 });
 
 test('the code is read from the fragment (or ?c=), by our own script only', () => {

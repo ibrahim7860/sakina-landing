@@ -151,15 +151,6 @@
     gap: 7px;
   }
   .store-btn img { height: 52px; width: auto; display: block; }
-  .store-btn.is-soon { cursor: default; }
-  .store-btn.is-soon img { filter: grayscale(1); opacity: 0.42; }
-  .soon-tag {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
   .already { font-size: 0.95rem; color: var(--muted); }
 </style>
 </head>
@@ -184,12 +175,9 @@
       <a class="store-btn" href="https://apps.apple.com/us/app/sakina-islamic-wellness/id6762153820" target="_blank" rel="noopener">
         <img src="../assets/app-store-badge.svg" alt="Download Sakina on the App Store">
       </a>
-      <!-- As on the homepage: not a link until the Play listing is public
-           (README "Turning on Android"). Make it an <a> to the listing then. -->
-      <div class="store-btn is-soon">
+      <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.sakina.app.sakina" target="_blank" rel="noopener">
         <img src="../assets/google-play-badge.png" width="564" height="168" alt="Get it on Google Play">
-        <span class="soon-tag">Coming soon</span>
-      </div>
+      </a>
     </div>
 
     <p class="already">Already have Sakina? Open it and enter this code in Settings › Redeem a code.</p>
